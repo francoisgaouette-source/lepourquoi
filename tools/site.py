@@ -6,7 +6,6 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 SORTIE = os.path.join(ICI, '..', 'web', 'site')
 APP = 'https://app.lepourquoi.ai'
 COURRIEL = 'bonjour@lepourquoi.ai'
-MAJ = '25 novembre 2026'
 
 # Le portrait officiel d'Emma (le même dans toutes les apps de L’Établi).
 EMMA_URL = 'https://compte.letabli.ai/personnages/emma.webp'
@@ -220,46 +219,9 @@ ACCUEIL = f'''<section id="accueil" class="hero"><div class="wrap">
   <p><a class="btn marque" href="{APP}">{ACTION}</a></p>
 </div></section>'''
 
-CONFID = f'''<section class="bande"><div class="wrap narrow prose">
-  <h1>Confidentialité</h1>
-  <p class="maj">Dernière mise à jour : {MAJ}</p>
-  <p>Le Pourquoi est conçu pour fonctionner avec le moins de données possible.</p>
-  <h2>Ton compte</h2>
-  <p>Tu entres dans Le Pourquoi avec ton compte, le même pour toutes les apps de L’Établi. Nous recevons l'identifiant de ce compte et le numéro de cellulaire qui y est associé, pour te reconnaître. Tes fiches ne sont pas reliées à ton compte.</p>
-  <h2>Ce que nous ne recueillons pas</h2>
-  <ul><li>Aucun nom ni courriel dans les fiches.</li><li>Aucun témoin publicitaire ni pistage d'une app à l'autre.</li><li>Aucune adresse IP conservée.</li></ul>
-  <h2>Ce qui passe par nos serveurs</h2>
-  <ul>
-    <li><strong>Ta question et le niveau choisi</strong>, pour préparer la fiche. Les fiches sont gardées sans aucun lien avec toi, afin de servir la même notion aux autres sans la régénérer. N'écris donc pas de renseignements personnels dans une question.</li>
-    <li><strong>Une empreinte anonyme</strong> calculée à partir de ton adresse IP (l'adresse elle-même n'est pas gardée), avec l'heure de la demande, uniquement pour appliquer la limite quotidienne. Ces traces servent à compter les demandes des dernières 24 heures.</li>
-  </ul>
-  <h2>Ce qui reste sur ton appareil</h2>
-  <p>Ton historique de fiches, ton niveau préféré et ta préférence pour la voix d'Emma sont gardés dans ton navigateur. Tu peux les effacer en effaçant les données du site dans ton navigateur.</p>
-  <h2>La voix d'Emma</h2>
-  <p>La lecture à voix haute utilise la synthèse vocale de ton appareil. Le texte lu ne nous est pas envoyé pour cette lecture.</p>
-  <h2>Nos fournisseurs</h2>
-  <ul><li><strong>Anthropic</strong> (Claude) rédige les fiches à partir de ta question.</li><li><strong>Supabase</strong> héberge la base de données et la fonction serveur, au Canada (région ca-central-1).</li><li><strong>Cloudflare</strong> sert le site et l'app.</li></ul>
-  <p>Certains de ces fournisseurs peuvent traiter des données hors du Québec. Nous leur transmettons seulement ce qui est décrit plus haut.</p>
-  <h2>Tes droits</h2>
-  <p>Comme nous ne gardons aucun renseignement qui t'identifie, il n'y a pas de dossier à ton nom. Pour toute question sur la protection des renseignements personnels (Loi 25), écris à <a href="mailto:{COURRIEL}">{COURRIEL}</a>.</p>
-</div></section>'''
-
-COND = f'''<section class="bande"><div class="wrap narrow prose">
-  <h1>Conditions d'utilisation</h1>
-  <p class="maj">Dernière mise à jour : {MAJ}</p>
-  <h2>Le service</h2>
-  <p>Le Pourquoi, une app de L’Établi, explique des notions à l'aide de fiches rédigées par une intelligence artificielle. L'app est offerte gratuitement, telle quelle, et peut changer ou s'interrompre.</p>
-  <h2>Des explications, pas des conseils</h2>
-  <p>Les fiches servent à comprendre. Elles simplifient et peuvent contenir des erreurs. Elles ne remplacent pas l'avis d'un professionnel de la santé, du droit, de la finance ou de la sécurité. N'utilise pas une fiche pour prendre une décision importante sans vérifier.</p>
-  <h2>Utilisation raisonnable</h2>
-  <p>Pour garder l'app gratuite, le nombre de nouvelles fiches par jour est limité. Il est interdit d'automatiser des demandes, de contourner les limites ou d'utiliser l'app pour obtenir des contenus visant à nuire.</p>
-  <h2>Contenu</h2>
-  <p>Tu peux partager les fiches pour un usage personnel ou éducatif. Le nom Le Pourquoi, le personnage d'Emma et le design de l'app appartiennent à L’Établi.</p>
-  <h2>Responsabilité</h2>
-  <p>Dans la mesure permise par la loi, L’Établi n'est pas responsable des dommages découlant de l'utilisation des fiches. Ces conditions sont régies par les lois du Québec.</p>
-  <h2>Nous joindre</h2>
-  <p><a href="mailto:{COURRIEL}">{COURRIEL}</a></p>
-</div></section>'''
+# Confidentialité et Conditions ne sont plus générées ici : elles suivent le modèle commun de L’Établi.
+# Fiche : pages-legales.json (racine du dépôt). Refaire avec l’outil commun (dépôt epicerie) :
+#   node <epicerie>/holdingai/outils/pages-legales.js pages-legales.json web/site
 
 INTROUVABLE = f'''<section class="bande"><div class="wrap narrow" style="text-align:center">
   <div style="width:120px;margin:0 auto 12px">{EMMA}</div>
@@ -273,8 +235,6 @@ FICHIERS = {
   'comment-ca-marche.html': page('/comment-ca-marche', "Comment ça marche · Le Pourquoi", "Une question, une fiche d'une minute : le concept, le dessin étape par étape et la voix d'Emma. Installer l'app.", COMMENT),
   'emma.html': page('/emma', "Emma · Le Pourquoi", "Emma, la curieuse sympathique qui t'explique comment tout marche.", EMMA_PAGE),
   'questions.html': page('/questions', "Questions · Le Pourquoi", "Gratuit, compte, voix d'Emma, niveaux, fiabilité : les réponses aux questions fréquentes.", QUESTIONS),
-  'confidentialite.html': page('/confidentialite', "Confidentialité · Le Pourquoi", "Un seul compte, sans adresse IP conservée : ce que Le Pourquoi fait de tes données.", CONFID),
-  'conditions.html': page('/conditions', "Conditions · Le Pourquoi", "Conditions d'utilisation de l'app gratuite Le Pourquoi.", COND),
   '404.html': page('/404', "Page introuvable · Le Pourquoi", "Cette page n'existe pas.", INTROUVABLE),
 }
 for nom, html in FICHIERS.items():

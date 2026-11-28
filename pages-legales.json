@@ -1,0 +1,45 @@
+{
+  "nom": "Le Pourquoi",
+  "deNom": "du Pourquoi",
+  "leNom": "Le Pourquoi",
+  "courriel": "bonjour@lepourquoi.ai",
+  "app": "https://app.lepourquoi.ai/",
+  "accueil": "/",
+  "symbole": "symbole.svg",
+  "favicon": "favicon.png",
+  "marque": "#4D7A12",
+  "douce": "#E6ECDE",
+  "police": "'Space Grotesk', system-ui, sans-serif",
+  "policeGoogle": "Space+Grotesk:wght@700",
+  "unite": "compte",
+  "organisateurs": false,
+  "textos": false,
+  "prixPayant": false,
+  "recueil": [
+    "Questions : la question que vous posez et le niveau choisi (Simple, Poussé ou Avancé), pour préparer la fiche. Les fiches sont gardées sans aucun lien avec vous, pour servir la même notion aux autres sans la refaire. N’écrivez donc pas de renseignements personnels dans une question.",
+    "Emma et les fiches : pour préparer une nouvelle fiche, la question et le niveau sont transmis à Anthropic (Claude), une intelligence artificielle, le temps du traitement.",
+    "Limite quotidienne : une empreinte anonyme calculée à partir de l’adresse IP de votre appareil (l’adresse elle-même n’est pas gardée), avec l’heure de la demande, pour appliquer la limite de nouvelles fiches par jour.",
+    "Sur votre appareil seulement : votre historique de fiches, votre niveau préféré et votre préférence pour la voix d’Emma restent dans votre navigateur. La lecture à voix haute utilise la voix de votre appareil ; le texte lu ne nous est pas envoyé."
+  ],
+  "pourquoi": [
+    "Faire fonctionner l’app : connexion et préparation des fiches.",
+    "Servir une fiche déjà préparée à quiconque pose la même question, sans la refaire.",
+    "Appliquer la limite quotidienne qui garde l’app gratuite.",
+    "Répondre à vos demandes."
+  ],
+  "fournisseurs": "Supabase (base de données et fonction serveur, au Canada), le compte L’Établi (connexion), Anthropic (préparation des fiches) et Cloudflare (site et app)",
+  "conservation": "Les fiches ne sont liées à personne et restent disponibles pour tous. [Durée de conservation des empreintes anonymes de la limite quotidienne.] Vous pouvez effacer votre historique en effaçant les données du site dans votre navigateur, et demander la suppression de votre compte en écrivant à bonjour@lepourquoi.ai.",
+  "service": "Le Pourquoi est une application web gratuite : Emma explique une notion en une minute, avec une phrase claire, un dessin qui se construit étape par étape, un curseur « Et si… ? » et une question pour vérifier.",
+  "formules": [
+    "Gratuit : toutes les fonctions, avec une limite raisonnable de nouvelles fiches par jour et par appareil. Une notion déjà demandée par quelqu’un ne compte pas dans la limite."
+  ],
+  "prix": [
+    "Le Pourquoi est gratuit. Aucun paiement n’est demandé et aucune carte de crédit n’est nécessaire."
+  ],
+  "remboursement": "Le Pourquoi étant gratuit, aucun paiement n’est perçu et il n’y a rien à rembourser. Ce qui précède s’ajoute aux droits que vous accorde la Loi sur la protection du consommateur.",
+  "particularite": {
+    "titre": "Des explications, pas des conseils",
+    "texte": "Les fiches servent à comprendre. Elles ne remplacent pas l’avis d’un professionnel de la santé, du droit, de la finance ou de la sécurité. N’utilisez pas une fiche pour prendre une décision importante sans vérifier auprès d’une source spécialisée."
+  },
+  "exactitude": "Les fiches sont rédigées par une intelligence artificielle (Claude, d’Anthropic), guidée pour être exacte. Une explication d’une minute simplifie forcément et peut contenir des erreurs : vérifiez avant de vous y fier."
+}

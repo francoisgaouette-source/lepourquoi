@@ -6,7 +6,7 @@ const PAGES = {
   "/": "/site/", "/comment-ca-marche": "/site/comment-ca-marche", "/emma": "/site/emma",
   "/questions": "/site/questions", "/confidentialite": "/site/confidentialite", "/conditions": "/site/conditions",
 };
-const FICHIERS = ["/site.css", "/favicon.png", "/robots.txt", "/sitemap.xml"];
+const FICHIERS = ["/site.css", "/favicon.png", "/symbole.svg", "/robots.txt", "/sitemap.xml"];
 const SECURITE = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", "X-Frame-Options": "DENY" };
 
 export async function onRequest({ request, env, next }) {
