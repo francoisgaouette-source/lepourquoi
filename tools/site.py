@@ -114,9 +114,20 @@ QR = [
 ]
 QUESTIONS = '<section class="bande"><div class="wrap narrow"><h1>Questions</h1>' + ''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in QR) + f'<p style="margin-top:24px"><a class="btn marque" href="{APP}">{ACTION}</a></p></div></section>'
 
+# La maquette de la fiche (section « L'app à l'écran ») : l'arc-en-ciel à l'étape 2, comme dans l'app.
+SCHEMA_ATELIER = '''<svg viewBox="0 0 400 260" aria-hidden="true">
+<defs><marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#f5b700"/></marker></defs>
+<g opacity=".9"><circle cx="46" cy="44" r="20" fill="#f5b700" fill-opacity=".28" stroke="#f5b700" stroke-width="2.5"/>
+<line x1="70" y1="56" x2="166" y2="100" stroke="#f5b700" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ma)"/>
+<circle cx="228" cy="136" r="70" fill="#5fb3e8" fill-opacity=".28" stroke="#5fb3e8" stroke-width="2.5"/>
+<text class="m-lab" x="46" y="82" text-anchor="middle">Soleil</text><text class="m-lab" x="228" y="228" text-anchor="middle">Goutte de pluie</text></g>
+<line x1="166" y1="100" x2="290" y2="112" stroke="#e23d3d" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="166" y1="100" x2="284" y2="162" stroke="#7b4ddb" stroke-width="3.5" stroke-linecap="round"/>
+<text class="m-lab cle" x="345" y="96" text-anchor="middle">Les couleurs</text><text class="m-lab cle" x="345" y="112" text-anchor="middle">s'écartent</text>
+<path class="m-trait" d="M228.8,169.9 Q199.0,168.3 188.8,162.2 Q178.6,156.2 171.6,149.5 Q164.5,142.7 162.0,135.0 Q159.5,127.2 162.7,119.1 Q165.8,111.1 177.2,106.0 Q188.6,100.8 201.2,97.2 Q213.9,93.6 228.6,92.5 Q243.4,91.3 257.2,94.9 Q271.0,98.4 279.2,105.3 Q287.5,112.2 294.0,119.7 Q300.6,127.1 296.2,135.1 Q291.9,143.0 286.1,150.4 Q280.2,157.9 267.5,161.9 Q254.8,166.0 240.8,167.1 Q226.9,168.3 212.0,168.0"/>
+</svg>'''
+VIGNETTES = ''.join(f'<span class="m-vign{" on" if i == 1 else ""}"><i>{i+1:02d}</i>{t}</span>' for i, t in enumerate(['La lumière blanche entre', 'Les couleurs se séparent', 'Rebond au fond de la goutte', 'Un angle de 42 degrés']))
 # La page d'accueil suit le gabarit commun des sites de L’Établi (11 sections, dans cet ordre).
-# Le même dessin dans l'aperçu de l'app, avec ses propres identifiants de flèches.
-SCHEMA_APP = SCHEMA.replace('id="f"', 'id="f2"').replace('id="j"', 'id="j2"').replace('url(#f)', 'url(#f2)').replace('url(#j)', 'url(#j2)')
 QR_HTML = ''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in QR)
 ACCUEIL = f'''<section id="accueil" class="hero"><div class="wrap">
   <div>
@@ -149,29 +160,26 @@ ACCUEIL = f'''<section id="accueil" class="hero"><div class="wrap">
 
 <section id="app" class="bande"><div class="wrap">
   <h2>L'app à l'écran</h2>
-  <div class="ecran-app">
-    <div class="telephone" role="img" aria-label="Aperçu de l'app : une fiche sur l'arc-en-ciel">
-      <div class="t-haut">
-        <div class="t-marque">{SYMBOLE}Le Pourquoi</div>
-        <div class="t-champ"><span>Un arc-en-ciel</span><b>Explique-moi</b></div>
-        <div class="niveaux"><span>Simple</span><span>Poussé</span><span>Avancé</span></div>
-      </div>
-      <div class="t-fiche">
-        <div class="t-titre">Un arc-en-ciel</div>
-        <div class="t-concept"><small>Le concept</small>Chaque goutte trie la lumière par couleur.</div>
-        <div class="t-ecoute">▶ Écouter Emma</div>
-        {SCHEMA_APP}
-        <div class="t-points"><i class="on"></i><i class="on"></i><i></i><i></i></div>
-        <div class="t-nav"><span>Précédent</span><span>2 / 4</span><b>Suivant</b></div>
-      </div>
+  <div class="maquette" role="img" aria-label="Aperçu d'une fiche : le dessin de l'arc-en-ciel à l'étape 2, l'étape expliquée à côté et la bande des quatre étapes en bas">
+    <div class="m-plan">
+      <div class="m-tete"><span class="m-ico">✎</span><div><b>Le dessin</b><small>Étape 2 · Les couleurs se séparent</small></div></div>
+      <div class="m-toile">{SCHEMA_ATELIER}</div>
     </div>
-    <ol class="legendes">
-      <li><h3>Le concept</h3><p>Une phrase claire qui dit ce que c'est vraiment, avant tout le reste.</p></li>
-      <li><h3>Le dessin</h3><p>Un schéma qui s'ajoute étape par étape : tu vois le mécanisme au lieu de l'imaginer.</p></li>
-      <li><h3>La voix</h3><p>Appuie sur « Écouter Emma » : elle lit la fiche et fait avancer les étapes. Pas besoin de lire.</p></li>
-      <li><h3>Et si…&nbsp;?</h3><p>Un curseur montre ce qui change quand on modifie un facteur, puis une petite question vérifie que c'est clair.</p></li>
-    </ol>
+    <div class="m-etape">
+      <div class="m-et-tete"><span class="m-num">02</span><div><small>Étape 2 sur 4</small><b>Les couleurs se séparent</b></div></div>
+      <p>En entrant dans l'eau, chaque couleur se plie un peu différemment : le violet beaucoup, le rouge moins. Le mélange s'étale.</p>
+      <small class="m-sous">À regarder sur le dessin</small>
+      <span class="m-piece">Les couleurs s'écartent</span>
+      <div class="m-nav"><span>← Précédent</span><b>Suivant : Rebond au fond de la goutte →</b></div>
+    </div>
+    <div class="m-bande">{VIGNETTES}</div>
   </div>
+  <ol class="legendes">
+    <li><h3>Le dessin annoté</h3><p>Chaque étape ajoute un morceau au dessin, et Emma entoure au crayon ce qu'il faut regarder.</p></li>
+    <li><h3>L'étape, à côté</h3><p>Ce qui se passe, en une ou deux phrases, avec les pièces à repérer sur le dessin.</p></li>
+    <li><h3>Toutes les étapes en vue</h3><p>Les étapes en vignettes : tu reviens en arrière ou tu sautes plus loin d'un toucher.</p></li>
+    <li><h3>La voix, puis « Et si…&nbsp;? »</h3><p>Emma peut tout te lire en faisant avancer les étapes. Ensuite, un curseur et une petite question vérifient que c'est clair.</p></li>
+  </ol>
 </div></section>
 
 <section id="plus" class="bande teinte"><div class="wrap">

@@ -135,3 +135,61 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 
 /* Portrait d'Emma */
 img.emma{border-radius:50%;object-fit:cover;aspect-ratio:1}
+
+/* ---- La fiche en atelier : le dessin annoté, le panneau d'étape et la bande d'étapes ---- */
+main .wrap{max-width:1180px}
+.card>:not(.atelier):not(.meta){max-width:780px}
+.atelier{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:"plan etape" "bande bande";gap:16px;margin:6px 0 24px}
+.plan{grid-area:plan;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.plan-tete{display:flex;align-items:center;gap:10px}
+.plan-ico{width:34px;height:34px;border-radius:50%;background:var(--sun);color:var(--sunInk);display:grid;place-items:center;font-size:17px;flex:none}
+.plan-tete b{display:block;font:800 17px Rubik,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.plan-tete small{display:block;color:var(--soft);font-size:13.5px}
+.atelier .stage{background-color:var(--stage);background-image:linear-gradient(var(--grille) 1px,transparent 1px),linear-gradient(90deg,var(--grille) 1px,transparent 1px);background-size:22px 22px;background-position:-1px -1px}
+:root{--grille:light-dark(#ece6d6,#26241f)}
+.atelier .stage svg{max-height:none}
+#notes .trait{fill:none;stroke:#E8743B;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0;animation:trace .7s ease-out both}
+#notes .trait.fin{stroke-width:2;animation-duration:.35s}
+@keyframes trace{from{stroke-dashoffset:100}}
+#notes .etiq rect{fill:#FCE3D2;stroke:#E8743B;stroke-width:1.2}
+#notes .etiq text{font:700 11.5px "Nunito Sans",sans-serif;fill:#7a3612}
+#notes .etiq{animation:apparait .4s .35s ease-out both}
+@keyframes apparait{from{opacity:0}}
+.etape{grid-area:etape;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px 18px 14px;display:flex;flex-direction:column}
+.et-tete{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.et-num{flex:none;width:52px;height:52px;border-radius:50%;background:var(--sun);color:var(--sunInk);display:grid;place-items:center;font:800 20px Rubik,sans-serif}
+.et-tete small{display:block;font:700 12px "Nunito Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.et-tete h3{font:800 clamp(21px,2.4vw,26px)/1.1 Rubik,sans-serif;text-transform:uppercase}
+.etape .stepText{font-size:16.5px;min-height:0;margin:0 0 14px}
+.regarde{border-top:1.5px solid var(--line);padding-top:12px;margin-bottom:12px}
+.regarde[hidden]{display:none}
+.regarde small{display:block;font:700 12px "Nunito Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+.pieces{display:flex;flex-wrap:wrap;gap:6px}
+.piece{border:1.5px solid #F2C9AE;background:light-dark(#FFF4EC,#33231a);color:inherit;border-radius:10px;padding:6px 12px;min-height:38px;font-weight:700;font-size:14.5px}
+.piece:hover,.piece:focus-visible{border-color:#E8743B}
+.etape .nav{margin-top:auto;padding-top:8px;border-top:1.5px solid var(--line);flex-wrap:wrap}
+.etape .nav .primary{background:var(--sun);color:var(--sunInk);border-color:var(--sun);white-space:normal;text-align:right;line-height:1.2;padding:8px 14px;max-width:100%}
+.touches{font-size:12.5px;color:var(--soft);display:flex;gap:4px;align-items:center}
+.touches kbd{font:inherit;border:1.5px solid var(--line);border-radius:5px;padding:0 5px;background:var(--bg)}
+.bande{grid-area:bande;display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x proximity}
+.vign{flex:1 0 168px;max-width:240px;scroll-snap-align:start;display:grid;grid-template-columns:64px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:8px}
+.vign svg{grid-row:span 2;width:64px;height:auto;aspect-ratio:400/260;background:var(--stage);border-radius:8px}
+.vign .vn{justify-self:start;font:800 11px Rubik,sans-serif;border-radius:999px;padding:1px 8px;background:var(--line)}
+.vign .vt{font:700 14px/1.2 Rubik,sans-serif}
+.vign.vu .vn{background:var(--okBg);color:var(--ok)}
+.vign.on{border-color:var(--sun);box-shadow:0 0 0 2px var(--sun);background:var(--tint)}
+.vign.on .vn{background:var(--sun);color:var(--sunInk)}
+.vign:hover{border-color:var(--soft)}
+@media(max-width:860px){
+  .atelier{grid-template-columns:minmax(0,1fr);grid-template-areas:"plan" "bande" "etape"}
+  .touches{display:none}
+  .plan{padding:10px}
+}
+#scene text.el.cle{fill:#c2551c;font-weight:800}
+#notes .trait.vise{stroke-width:4.2}
+#scene text.el.vise{text-decoration:underline}
+@media(prefers-color-scheme:dark){#scene text.el.cle{fill:#ff9a62}}
+:root[data-theme=dark] #scene text.el.cle{fill:#ff9a62}
+.etape .nav .primary{margin-left:auto}
+.etape .nav [hidden]{display:none}
+@media(max-width:600px){.vign{flex:0 0 210px;grid-template-columns:56px 1fr}.vign svg{width:56px}}

@@ -75,23 +75,6 @@ details.menu nav a:hover{background:var(--tint)}
 .etapes li{display:flex;gap:14px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px}
 .etapes .num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--marque);color:var(--surMarque);display:grid;place-items:center;font:800 18px Rubik,sans-serif}
 .etapes p{margin:0;color:var(--soft)}
-.ecran-app{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:24px}
-.telephone{background:var(--card);border:8px solid var(--ink);border-radius:34px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.16);font-size:14px}
-.t-haut{background:var(--sun);color:var(--sunInk);padding:16px 14px 14px}
-.t-marque{display:flex;align-items:center;gap:8px;font:700 15px Rubik,sans-serif;margin-bottom:10px}
-.t-marque svg{width:22px;height:22px}
-.t-champ{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);color:var(--ink);border-radius:12px;padding:6px 6px 6px 12px}
-.t-champ b{background:var(--ink);color:var(--bg);border-radius:9px;padding:6px 10px;font-size:13px;white-space:nowrap}
-.t-haut .niveaux{margin-top:10px}.t-haut .niveaux span{font-size:12.5px;padding:2px 10px;border-color:color-mix(in srgb,var(--sunInk) 35%,transparent)}
-.t-fiche{padding:14px}
-.t-titre{font:800 20px Rubik,sans-serif;margin-bottom:8px}
-.t-concept{border-left:4px solid var(--coral);padding-left:10px;font:700 15px/1.3 Rubik,sans-serif}
-.t-concept small{display:block;color:var(--coral);font-size:11.5px}
-.t-ecoute{display:inline-block;margin:10px 0 0;border:1.5px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:700;font-size:13px}
-.t-fiche svg.schema{display:block;width:100%;height:auto;margin-top:10px;background:light-dark(#fbf8ef,#191814);border-radius:12px}
-.t-points{display:flex;gap:5px;margin:10px 0 8px}.t-points i{flex:1;height:5px;border-radius:3px;background:var(--line)}.t-points i.on{background:var(--coral)}
-.t-nav{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px;color:var(--soft)}
-.t-nav b{background:var(--ink);color:var(--bg);border-radius:9px;padding:5px 12px}
 .legendes{margin:0;padding:0;list-style:none;counter-reset:l;display:grid;gap:20px}
 .legendes li{counter-increment:l;position:relative;padding-left:52px}
 .legendes li::before{content:counter(l);position:absolute;left:0;top:-2px;width:36px;height:36px;border-radius:50%;border:2px solid var(--marque);color:var(--marque);display:grid;place-items:center;font:800 16px Rubik,sans-serif}
@@ -115,5 +98,33 @@ footer#pied .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;alig
 footer#pied a{text-decoration:none;color:var(--ink)}footer#pied a:hover{text-decoration:underline}
 .copy{flex-basis:100%;margin:0;font-size:14px}
 @media(max-width:900px){header.nav nav.liens{display:none}details.menu{display:block}}
-@media(max-width:760px){.hero .wrap,.emma-grand,.ecran-app{grid-template-columns:1fr}.emma-grand .portrait{max-width:200px}.telephone{max-width:340px;margin:0 auto}}
+@media(max-width:760px){.hero .wrap,.emma-grand{grid-template-columns:1fr}.emma-grand .portrait{max-width:200px}}
 @media(max-width:480px){header.nav .wrap{gap:10px}.logo span{display:none}.droite{gap:10px}.btn.petit{padding:0 14px}}
+/* Maquette de la fiche (section « L'app à l'écran ») : le dessin annoté, l'étape à côté, la bande d'étapes */
+.maquette{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:"plan etape" "bande bande";gap:14px;margin:24px 0 32px;background:var(--tint);border-radius:26px;padding:clamp(12px,2vw,20px)}
+.m-plan,.m-etape{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px}
+.m-plan{grid-area:plan}.m-etape{grid-area:etape;display:flex;flex-direction:column;gap:8px}
+.m-tete,.m-et-tete{display:flex;align-items:center;gap:10px}
+.m-ico{width:32px;height:32px;border-radius:50%;background:var(--sun);color:var(--sunInk);display:grid;place-items:center;flex:none}
+.m-tete b{display:block;font:800 15px Rubik,sans-serif;text-transform:uppercase}
+.m-tete small,.m-et-tete small,.m-sous{display:block;font-size:12.5px;color:var(--soft)}
+.m-et-tete small,.m-sous{font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.m-toile{margin-top:10px;border-radius:14px;border:1.5px solid var(--line);background-color:light-dark(#fbf8ef,#191814);background-image:linear-gradient(light-dark(#ece6d6,#26241f) 1px,transparent 1px),linear-gradient(90deg,light-dark(#ece6d6,#26241f) 1px,transparent 1px);background-size:22px 22px}
+.m-toile svg{display:block;width:100%;height:auto;color:var(--ink)}
+.m-lab{font:700 13px "Nunito Sans",sans-serif;fill:currentColor}
+.m-lab.cle{fill:#c2551c;font-weight:800}
+.m-trait{fill:none;stroke:#E8743B;stroke-width:2.6;stroke-linecap:round}
+.m-num{flex:none;width:48px;height:48px;border-radius:50%;background:var(--sun);color:var(--sunInk);display:grid;place-items:center;font:800 19px Rubik,sans-serif}
+.m-et-tete b{display:block;font:800 21px/1.1 Rubik,sans-serif;text-transform:uppercase}
+.m-etape p{margin:4px 0 6px;font-size:16px}
+.m-sous{border-top:1.5px solid var(--line);padding-top:10px}
+.m-piece{align-self:flex-start;border:1.5px solid #F2C9AE;background:light-dark(#FFF4EC,#33231a);border-radius:10px;padding:5px 12px;font-weight:700;font-size:14.5px}
+.m-nav{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1.5px solid var(--line);padding-top:10px;font-weight:700;font-size:14.5px}
+.m-nav span{border:1.5px solid var(--line);border-radius:11px;padding:7px 12px}
+.m-nav b{background:var(--sun);color:var(--sunInk);border-radius:11px;padding:7px 12px;text-align:right}
+.m-bande{grid-area:bande;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.m-vign{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;font:700 14px/1.2 Rubik,sans-serif}
+.m-vign i{font-style:normal;align-self:flex-start;font-size:11px;border-radius:999px;padding:1px 8px;background:var(--line)}
+.m-vign.on{border-color:var(--sun);box-shadow:0 0 0 2px var(--sun)}.m-vign.on i{background:var(--sun);color:var(--sunInk)}
+.legendes{grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr))}
+@media(max-width:760px){.maquette{grid-template-columns:minmax(0,1fr);grid-template-areas:"plan" "bande" "etape"}.m-bande{grid-template-columns:repeat(4,minmax(150px,1fr));overflow-x:auto}}

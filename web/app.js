@@ -120,12 +120,19 @@ function show(d) {
 <div class="dit">${EMMA}<div class="bulle"><small>Emma t'explique le concept</small><p>${esc(d.concept)}</p></div></div>
 ${VOIX ? `<button class="ecoute" type="button" id="ecoute" aria-pressed="false"><span class="ico" aria-hidden="true">▶</span><span class="lbl">Écouter Emma</span></button>` : ''}
 <p class="lead">${esc(d.phrase)}</p>
-<div class="stage"><svg id="scene" viewBox="0 0 400 260" role="img" aria-label="Schéma : ${esc(d.titre)}" style="color:var(--ink)"><defs>${markers()}</defs>${drawScene(d.scene)}</svg></div>
-<div class="stepper">
-  <div class="dots" id="dots">${d.etapes.map((s,i)=>`<button class="dot" type="button" data-i="${i}" aria-label="Étape ${i+1}"></button>`).join('')}</div>
-  <p class="stepTitle" id="st"></p><p class="stepText" id="sx"></p>
-  <div class="nav"><button class="btn" type="button" id="prev">Précédent</button><span class="count" id="cnt"></span><button class="btn primary" type="button" id="next">Suivant</button></div>
-</div>
+<section class="atelier" aria-label="Le dessin, étape par étape">
+  <div class="plan">
+    <div class="plan-tete"><span class="plan-ico" aria-hidden="true">✎</span><div><b>Le dessin</b><small id="plansous"></small></div></div>
+    <div class="stage"><svg id="scene" viewBox="0 0 400 260" role="img" aria-label="Schéma : ${esc(d.titre)}" style="color:var(--ink)"><defs>${markers()}</defs>${drawScene(d.scene)}<g id="notes" aria-hidden="true"></g></svg></div>
+  </div>
+  <div class="etape" aria-live="polite">
+    <div class="et-tete"><span class="et-num" id="etnum"></span><div><small id="cnt"></small><h3 id="st"></h3></div></div>
+    <p class="stepText" id="sx"></p>
+    <div class="regarde" id="regarde"><small>À regarder sur le dessin</small><div class="pieces" id="pieces"></div></div>
+    <div class="nav"><button class="btn" type="button" id="prev">← Précédent</button><span class="touches" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> étapes</span><button class="btn primary" type="button" id="next">Suivant</button></div>
+  </div>
+  <div class="bande" id="dots" role="group" aria-label="Étapes">${d.etapes.map((s,i)=>`<button class="vign" type="button" data-i="${i}"><svg viewBox="0 0 400 260" aria-hidden="true" style="color:var(--ink)">${drawScene((d.scene||[]).filter(e => num(e.step,0,9,0) <= i || i === d.etapes.length-1))}</svg><span class="vn">${String(i+1).padStart(2,'0')}</span><span class="vt">${esc(s.titre)}</span></button>`).join('')}</div>
+</section>
 ${d.analogie?`<div class="ana"><b>Imagine</b><span>${esc(d.analogie)}</span></div>`:''}
 <h3 class="sec">${esc(d.curseur.question||'Et si…')}</h3>
 <div class="box">
@@ -145,7 +152,9 @@ ${!DEMO && Array.isArray(d.suites) && d.suites.length ? `<h3 class="sec">Pour al
   ${DEMO?'':'<button class="btn" type="button" data-hai-inviter>Inviter quelqu\'un</button>'}
 </div>`;
   paintStep(); paintSlider();
-  $('dots').onclick = e => { const b = e.target.closest('.dot'); if (b) { step = +b.dataset.i; paintStep(); } };
+  $('dots').onclick = e => { const b = e.target.closest('.vign'); if (b) { step = +b.dataset.i; paintStep(); } };
+  $('pieces').onmouseover = $('pieces').onfocusin = e => { const b = e.target.closest('.piece'); if (b) viser(+b.dataset.k); };
+  $('pieces').onmouseout = $('pieces').onfocusout = () => viser(-1);
   $('prev').onclick = () => { if (step > 0) { step--; paintStep(); } };
   $('next').onclick = () => { if (step < cur.etapes.length-1) { step++; paintStep(); } else $('rg').focus(); };
   $('rg').oninput = paintSlider;
@@ -212,15 +221,110 @@ async function raconter() {
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) taire(); });
 function paintStep() {
-  const s = cur.etapes[step], n = cur.etapes.length;
-  $('st').textContent = s.titre || ''; $('sx').textContent = s.texte || ''; $('cnt').textContent = `Étape ${step+1} sur ${n}`;
-  [...$('dots').children].forEach((d,i) => d.classList.toggle('on', i <= step));
+  const s = cur.etapes[step], n = cur.etapes.length, deux = i => String(i+1).padStart(2,'0');
+  $('st').textContent = s.titre || ''; $('sx').textContent = s.texte || '';
+  $('cnt').textContent = `Étape ${step+1} sur ${n}`; $('etnum').textContent = deux(step);
+  $('plansous').textContent = `Étape ${step+1} · ${s.titre || ''}`;
+  [...$('dots').children].forEach((d,i) => { d.classList.toggle('on', i === step); d.classList.toggle('vu', i < step); d.setAttribute('aria-current', i === step ? 'step' : 'false'); });
+  const vc = $('dots').children[step]; if (vc && $('dots').scrollWidth > $('dots').clientWidth) $('dots').scrollTo({left: vc.offsetLeft - 16, behavior:'smooth'});
   const maxS = Math.max(0, ...(cur.scene||[]).map(e => num(e.step,0,9,0)));
-  const view = step === n-1 ? Math.max(step, maxS) : step;
-  $('scene').querySelectorAll('.el').forEach(el => { const s = +el.dataset.s; el.classList.toggle('hide', s > view); el.classList.toggle('past', s < step && s > 0 && step !== n-1); });
-  $('prev').style.visibility = step ? 'visible' : 'hidden';
-  $('next').textContent = step < n-1 ? 'Suivant' : 'Et si…';
+  const dernier = step === n-1, view = dernier ? Math.max(step, maxS) : step;
+  const neufs = [];
+  $('scene').querySelectorAll('.el').forEach(el => {
+    const e = +el.dataset.s;
+    el.classList.toggle('hide', e > view); el.classList.toggle('past', e < step && e > 0 && !dernier);
+    if (e === step || (dernier && e > step)) neufs.push(el);
+  });
+  // « À regarder » : les pièces que cette étape nomme sur le dessin (une étiquette sur deux lignes compte pour une)
+  $('scene').querySelectorAll('text.el').forEach(el => { el.classList.remove('cle'); delete el.dataset.k; });
+  const pieces = [];
+  neufs.filter(el => el.tagName === 'text' && el.textContent.trim()).forEach(el => {
+    const x = +el.getAttribute('x'), y = +el.getAttribute('y');
+    const p = pieces.find(p => Math.abs(p.x - x) < 4 && Math.abs(p.y - y) <= 22);
+    if (p) { p.textes.push(el); p.y = y; } else pieces.push({x, y, textes: [el]});
+  });
+  pieces.forEach((p, k) => p.textes.forEach(el => { el.dataset.k = k; el.classList.add('cle'); }));
+  $('pieces').innerHTML = pieces.map((p, k) => `<button class="piece" type="button" data-k="${k}">${esc(p.textes.map(el => el.textContent).join(' '))}</button>`).join('');
+  $('regarde').hidden = !pieces.length;
+  annoter(neufs, pieces, s.titre);
+  $('prev').hidden = !step;
+  $('next').textContent = step < n-1 ? `Suivant : ${cur.etapes[step+1].titre || 'étape ' + (step+2)} →` : 'Et si… ? →';
 }
+
+/* ---------- Annotations à la main (crayon orange) ---------- */
+function boite(els) {
+  let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+  els.forEach(el => { try { const b = el.getBBox(); if (!b.width && !b.height) return; x1 = Math.min(x1, b.x); y1 = Math.min(y1, b.y); x2 = Math.max(x2, b.x + b.width); y2 = Math.max(y2, b.y + b.height); } catch (e) {} });
+  return x1 === Infinity ? null : {x1, y1, x2, y2};
+}
+// Un ovale tracé à la main : un peu irrégulier, qui dépasse son point de départ, comme au crayon.
+function ovale(b, graine, marge) {
+  let r = graine * 9301 + 49297; const hasard = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
+  const cx = (b.x1 + b.x2) / 2, cy = (b.y1 + b.y2) / 2;
+  const rx = Math.min(205, (b.x2 - b.x1) / 2 + marge), ry = Math.min(135, (b.y2 - b.y1) / 2 + marge);
+  const debut = hasard() * Math.PI * 2, pts = [];
+  for (let i = 0; i <= 16; i++) {
+    const a = debut + i / 16 * (Math.PI * 2 + 0.45), j = 1 + (hasard() - 0.5) * 0.09;
+    pts.push([cx + Math.cos(a) * rx * j, cy + Math.sin(a) * ry * j]);
+  }
+  let p = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const mx = (pts[i][0] + pts[i+1][0]) / 2, my = (pts[i][1] + pts[i+1][1]) / 2;
+    p += ` Q${pts[i][0].toFixed(1)},${pts[i][1].toFixed(1)} ${mx.toFixed(1)},${my.toFixed(1)}`;
+  }
+  return {p, cx, cy, rx, ry};
+}
+function etiquette(texte, x, y) {
+  const t = texte.length > 28 ? texte.slice(0, 27) + '…' : texte, w = t.length * 6.4 + 16;
+  x = Math.min(398 - w / 2, Math.max(2 + w / 2, x)); y = Math.min(250, Math.max(12, y));
+  return `<g class="etiq"><rect x="${(x - w/2).toFixed(1)}" y="${(y - 10).toFixed(1)}" width="${w.toFixed(1)}" height="20" rx="6"/><text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle">${esc(t)}</text></g>`;
+}
+// Chaque pièce nommée par l'étape est entourée : la forme la plus proche de son étiquette.
+// Sans étiquette, un seul ovale entoure ce que l'étape ajoute, avec le titre de l'étape.
+function annoter(els, pieces, titre) {
+  const g = $('notes'); if (!g) return;
+  const centre = b => [(b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2];
+  const formes = els.filter(el => el.tagName !== 'text').map(el => ({el, b: boite([el])})).filter(f => f.b);
+  const visibles = [...$('scene').querySelectorAll('.el:not(.hide)')].filter(el => el.tagName !== 'text').map(el => ({el, b: boite([el])})).filter(f => f.b);
+  let html = '';
+  if (pieces.length) {
+    const prises = new Set();
+    pieces.forEach((p, k) => {
+      const bl = boite(p.textes); if (!bl) return;
+      const [lx, ly] = centre(bl);
+      const proche = liste => liste.filter(f => !prises.has(f.el)).map(f => {
+        const dx = Math.max(f.b.x1 - lx, 0, lx - f.b.x2), dy = Math.max(f.b.y1 - ly, 0, ly - f.b.y2);
+        return {f, d: Math.hypot(dx, dy)};
+      }).sort((a, b) => a.d - b.d)[0];
+      const c = proche(formes) || proche(visibles);
+      if (c && c.d < 60) {
+        prises.add(c.f.el);
+        html += `<path class="trait" data-k="${k}" d="${ovale(c.f.b, k + step * 7 + 1, 8).p}" pathLength="100" style="animation-delay:${(k * .15).toFixed(2)}s"/>`;
+      } else {
+        html += `<path class="trait" data-k="${k}" d="${ovale(bl, k + step * 7 + 1, 6).p}" pathLength="100" style="animation-delay:${(k * .15).toFixed(2)}s"/>`;
+      }
+    });
+  } else {
+    const b = boite(els);
+    if (b) {
+      const o = ovale(b, step + 1, 12);
+      const haut = o.cy - o.ry - 12, ety = haut > 14 ? haut : o.cy + o.ry + 14;
+      html = `<path class="trait" d="${o.p}" pathLength="100"/>${etiquette(titre || '', o.cx, ety)}`;
+    }
+  }
+  g.innerHTML = html;
+}
+// Survoler une pièce dans « À regarder » fait ressortir son ovale et son nom sur le dessin.
+function viser(k) {
+  $('notes').querySelectorAll('.trait').forEach(t => t.classList.toggle('vise', +t.dataset.k === k));
+  $('scene').querySelectorAll('text.el').forEach(t => t.classList.toggle('vise', k >= 0 && t.dataset.k === String(k)));
+}
+document.addEventListener('keydown', e => {
+  if (!cur || !$('dots') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
+  if (e.key === 'ArrowRight' && step < cur.etapes.length - 1) { step++; paintStep(); }
+  else if (e.key === 'ArrowLeft' && step > 0) { step--; paintStep(); }
+});
 function paintSlider() { const s = cur.curseur.etats[+$('rg').value]; $('sl').textContent = s.label || ''; $('se').textContent = s.effet || ''; }
 function startTimer() {
   clearInterval(timer); let t = 60;
