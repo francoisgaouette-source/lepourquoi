@@ -12,6 +12,7 @@
   "police": "'Space Grotesk', system-ui, sans-serif",
   "policeGoogle": "Space+Grotesk:wght@700",
   "unite": "compte",
+  "partage": false,
   "organisateurs": false,
   "textos": false,
   "prixPayant": false,
