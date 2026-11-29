@@ -1,6 +1,5 @@
 // Le Pourquoi : une notion expliquée en une minute, avec un dessin qui se construit étape par étape.
 (() => {
-if (window.LP_INSTALLER) return; // écran « Mets l'app sur ton écran d'accueil » affiché (compte.js) : l'app ne démarre pas
 const C = window.TT_CONFIG || {};
 const DEMO = !C.supabaseUrl;
 const $ = id => document.getElementById(id);
@@ -19,6 +18,9 @@ const NIVEAUX = {simple:'Simple', pousse:'Poussé', avance:'Avancé'};
 const niv = v => ({normal:'simple', pro:'avance'})[v] || (NIVEAUX[v] ? v : 'simple');
 let niveau = niv(ls.get('lp-niveau', 'simple'));
 let busy = false, cur = null, step = 0, timer = null, touched = false;
+// « Résultat d'abord » : sans compte, l'essai montre les fiches toutes prêtes (aucune nouvelle fiche n'est préparée).
+let ESSAI = false;
+const CHIPS_ESSAI = ['un arc-en-ciel','un frigo','le GPS'];
 
 
 /* ---------- Questions ---------- */
@@ -33,7 +35,7 @@ $('f').addEventListener('submit', e => {
 });
 $('surp').addEventListener('click', () => {
   $('q').value = '';
-  if (DEMO) { const d = window.TT_DEMO[Math.floor(Math.random()*window.TT_DEMO.length)]; touched = true; show({...d, level:'normal', kind:'surprise'}); return; }
+  if (DEMO || ESSAI) { const d = window.TT_DEMO[Math.floor(Math.random()*window.TT_DEMO.length)]; touched = true; show({...d, level:'normal', kind:'surprise'}); return; }
   ask(POOL[Math.floor(Math.random()*POOL.length)], 'normal', 'surprise');
 });
 
@@ -62,6 +64,11 @@ async function ask(q, level, kind) {
   if (busy && !bg) return;
   if (!bg) touched = true;
   $('note').textContent = '';
+  if (ESSAI && kind !== 'daily') {
+    const d = q && findDemo(q);
+    if (d) { show({...d, level:'normal', kind:''}); return; }
+    carteCompte(q); return;
+  }
   if (DEMO) {
     const d = findDemo(q);
     if (d) { show({...d, level:'normal', kind:''}); return; }
@@ -91,6 +98,40 @@ async function ask(q, level, kind) {
   }
 }
 
+/* ---------- Essai sans compte ---------- */
+// Pour une question à soi : le compte (et, sur téléphone, d'abord l'écran d'accueil; l'iPhone ne partage pas la connexion de Safari).
+function commencer() {
+  taire();
+  if (window.Installer && !Installer.demander(Object.assign({}, window.LP_REGLAGES_INSTALLER, {
+    raison: "Pour poser tes propres questions, mets d'abord Le Pourquoi sur ton écran d'accueil; tu créeras ton compte en l'ouvrant." }))) return;
+  HoldingAI.connecter();
+}
+function carteCompte(q) {
+  const garde = cur;
+  $('card').innerHTML = `<div class="essai-compte"><div class="dit">${EMMA}<div class="bulle"><small>Emma</small><p>${q ? `« ${esc(q)} » ? Bonne question !` : 'Bonne question !'} Je te prépare une fiche rien que pour toi dès que tu as ton compte.</p></div></div>
+<p>C'est gratuit. Un seul compte pour toutes les apps de L'Établi.</p>
+<div class="more"><button class="btn primary" type="button" data-commencer>Créer mon compte</button>${garde ? '<button class="btn" type="button" id="retourfiche">Revenir à la fiche</button>' : ''}</div>
+<p class="note" style="margin-top:14px">En attendant, essaie : ${CHIPS_ESSAI.map(c => `<button class="lien" type="button" data-essai="${esc(c)}">${esc(c)}</button>`).join(', ')}.</p></div>`;
+  if ($('retourfiche')) $('retourfiche').onclick = () => show(garde);
+  $('card').querySelectorAll('[data-essai]').forEach(b => b.onclick = () => { $('q').value = b.dataset.essai; ask(b.dataset.essai); });
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-commencer]')) { e.preventDefault(); commencer(); } });
+// Le premier « wow » : je fais une prédiction, puis le dessin d'Emma révèle l'explication.
+function predire(d) {
+  const p = $('predire'); if (!p) return;
+  p.onclick = e => {
+    const b = e.target.closest('.opt'); if (!b || p.classList.contains('fait')) return;
+    const ok = +b.dataset.i === +d.verif.bonne;
+    p.classList.add('fait'); b.classList.add(ok ? 'good' : 'bad');
+    if (!ok) p.querySelector(`.opt[data-i="${+d.verif.bonne}"]`)?.classList.add('good');
+    $('predit').hidden = false;
+    $('predit').textContent = ok ? 'Bonne intuition ! Regarde maintenant comment ça marche, étape par étape.' : 'Pas tout à fait. Regarde le dessin d’Emma : tout s’explique, étape par étape.';
+    $('card').querySelector('.atelier').classList.remove('voile');
+    step = 0; paintStep();
+    setTimeout(() => $('card').querySelector('.atelier').scrollIntoView({behavior:'smooth', block:'start'}), 250);
+  };
+}
+
 /* ---------- Dessin ---------- */
 function drawScene(scene) {
   return (Array.isArray(scene) ? scene : []).slice(0, 40).map(e => {
@@ -113,6 +154,8 @@ const markers = () => Object.keys(COL).map(k => `<marker id="ah-${k}" viewBox="0
 function show(d) {
   cur = d; step = 0; $('err').textContent = '';
   const et = d.curseur.etats, mid = Math.floor((et.length-1)/2);
+  // Essai sans compte : d'abord une prédiction, puis le dessin d'Emma se dévoile
+  const pred = ESSAI && d.verif && Array.isArray(d.verif.choix) && d.verif.choix.length > 1;
   const lbl = d.kind==='daily' ? 'Surprise du jour' : d.kind==='surprise' ? 'Surprise' : 'Niveau ' + NIVEAUX[niv(d.level)].toLowerCase();
   $('card').innerHTML = `
 <div class="meta"><span>${lbl?`<span class="tag">${lbl}</span>`:'Fiche'}</span>
@@ -121,7 +164,9 @@ function show(d) {
 <div class="dit">${EMMA}<div class="bulle"><small>Emma t'explique le concept</small><p>${esc(d.concept)}</p></div></div>
 ${VOIX ? `<button class="ecoute" type="button" id="ecoute" aria-pressed="false"><span class="ico" aria-hidden="true">▶</span><span class="lbl">Écouter Emma</span></button>` : ''}
 <p class="lead">${esc(d.phrase)}</p>
-<section class="atelier" aria-label="Le dessin, étape par étape">
+${pred ? `<div class="predire" id="predire"><small>Ta prédiction</small><p class="pq">Avant de regarder le dessin : ${esc(d.verif.question)}</p>
+  <div class="opts">${d.verif.choix.map((c,i)=>`<button class="opt" type="button" data-i="${i}">${esc(c)}</button>`).join('')}</div><p class="why" id="predit" hidden></p></div>` : ''}
+<section class="atelier${pred ? ' voile' : ''}" aria-label="Le dessin, étape par étape">
   <div class="plan">
     <div class="plan-tete"><span class="plan-ico" aria-hidden="true">✎</span><div><b>Le dessin</b><small id="plansous"></small></div></div>
     <div class="stage"><svg id="scene" viewBox="0 0 400 260" role="img" aria-label="Schéma : ${esc(d.titre)}" style="color:var(--ink)"><defs>${markers()}</defs>${drawScene(d.scene)}<g id="notes" aria-hidden="true"></g></svg></div>
@@ -140,26 +185,28 @@ ${d.analogie?`<div class="ana"><b>Imagine</b><span>${esc(d.analogie)}</span></di
   <div class="sl"><span>${esc(et[0].label)}</span><input type="range" id="rg" min="0" max="${et.length-1}" step="1" value="${mid}" aria-label="${esc(d.curseur.variable||'Facteur')}"><span>${esc(et[et.length-1].label)}</span></div>
   <p class="state" id="sl"></p><p id="se"></p>
 </div>
-<h3 class="sec">Tu as compris&nbsp;?</h3>
+${pred ? '' : `<h3 class="sec">Tu as compris&nbsp;?</h3>
 <div class="box"><p style="font-weight:600">${esc(d.verif.question)}</p>
   <div class="opts" id="opts">${d.verif.choix.map((c,i)=>`<button class="opt" type="button" data-i="${i}">${esc(c)}</button>`).join('')}</div>
-  <p class="why" id="why" hidden></p></div>
-${!DEMO && Array.isArray(d.suites) && d.suites.length ? `<h3 class="sec">Pour aller plus loin</h3>
+  <p class="why" id="why" hidden></p></div>`}
+${ESSAI ? `<div class="essai-fin"><div class="dit">${EMMA}<div class="bulle"><small>Emma</small><p>À ton tour : demande-moi n'importe quoi, je te fais ta fiche.</p></div></div>
+  <button class="btn primary" type="button" data-commencer>Poser ma question</button><p class="note">Gratuit, avec ton compte. Un seul compte pour toutes les apps de L'Établi.</p></div>` : ''}
+${!DEMO && !ESSAI && Array.isArray(d.suites) && d.suites.length ? `<h3 class="sec">Pour aller plus loin</h3>
 <div class="suites">${d.suites.map(x => `<button class="suite" type="button" data-q="${esc(x)}">${esc(x)}<span aria-hidden="true">›</span></button>`).join('')}</div>` : ''}
 <div class="more">
-  ${DEMO?'':Object.keys(NIVEAUX).filter(k => k !== niv(d.level)).map(k => `<button class="btn" type="button" data-l="${k}">Version ${({simple:'simple',pousse:'poussée',avance:'avancée'})[k]}</button>`).join('')}
+  ${DEMO || ESSAI ?'':Object.keys(NIVEAUX).filter(k => k !== niv(d.level)).map(k => `<button class="btn" type="button" data-l="${k}">Version ${({simple:'simple',pousse:'poussée',avance:'avancée'})[k]}</button>`).join('')}
   <button class="btn" type="button" id="again">Une autre surprise</button>
   ${navigator.share?'<button class="btn" type="button" id="share">Partager</button>':''}
-  ${DEMO?'':'<button class="btn" type="button" data-hai-inviter>Inviter quelqu\'un</button>'}
+  ${DEMO || ESSAI ?'':'<button class="btn" type="button" data-hai-inviter>Inviter quelqu\'un</button>'}
 </div>`;
-  paintStep(); paintSlider();
+  paintStep(); paintSlider(); if (pred) predire(d);
   $('dots').onclick = e => { const b = e.target.closest('.vign'); if (b) { step = +b.dataset.i; paintStep(); } };
   $('pieces').onmouseover = $('pieces').onfocusin = e => { const b = e.target.closest('.piece'); if (b) viser(+b.dataset.k); };
   $('pieces').onmouseout = $('pieces').onfocusout = () => viser(-1);
   $('prev').onclick = () => { if (step > 0) { step--; paintStep(); } };
   $('next').onclick = () => { if (step < cur.etapes.length-1) { step++; paintStep(); } else $('rg').focus(); };
   $('rg').oninput = paintSlider;
-  $('opts').onclick = e => {
+  if ($('opts')) $('opts').onclick = e => {
     const b = e.target.closest('.opt'); if (!b) return;
     const ok = +b.dataset.i === +cur.verif.bonne;
     [...$('opts').children].forEach(o => o.classList.remove('good','bad'));
@@ -179,7 +226,7 @@ ${!DEMO && Array.isArray(d.suites) && d.suites.length ? `<h3 class="sec">Pour al
   startTimer();
   if ($('ecoute')) $('ecoute').onclick = () => parle ? taire() : raconter();
   taire();
-  if (VOIX && ls.get('lp-voix', false) && d.kind !== 'daily') setTimeout(raconter, 300);
+  if (VOIX && ls.get('lp-voix', false) && d.kind !== 'daily' && !pred) setTimeout(raconter, 300);
 }
 
 /* ---------- Emma parle ---------- */
@@ -383,11 +430,21 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 }
 
 /* ---------- Démarrage ---------- */
-renderHist();
-if (DEMO) { showDefault(); }
-else {
+// On attend de savoir si la personne a un compte (compte.js). Sans compte : l'essai, avec les fiches toutes prêtes.
+(window.LP_COMPTE || Promise.resolve({ session: null, essai: false })).then(etat => {
+  if (etat.bloque) return; // écran d'accueil (téléphone) ou passage par la page du compte
+  ESSAI = !!etat.essai && !DEMO;
+  renderHist();
+  if (ESSAI) {
+    $('chips').innerHTML = CHIPS_ESSAI.map(c => `<button class="chip" type="button" data-q="${esc(c)}">${esc(c)}</button>`).join('');
+    document.body.classList.add('essai');
+    show({...window.TT_DEMO[0], level:'normal', kind:''});
+    $('note').textContent = 'Essai sans compte : des fiches toutes prêtes. Pour poser ta propre question, crée ton compte (gratuit).';
+    return;
+  }
+  if (DEMO) { showDefault(); return; }
   const day = ls.get('tt-day', null);
   if (day && day.date === today() && day.d) show(day.d);
   else { showDefault(); ask('', 'normal', 'daily'); }
-}
+});
 })();

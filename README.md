@@ -2,7 +2,7 @@
 
 « C'est quoi, et comment ça marche ? » Emma explique une notion en une minute : le concept en une phrase, un dessin qui se construit étape par étape, un curseur « Et si… ? » et une question pour vérifier. Une surprise du jour apparaît toute seule à l'ouverture.
 
-App **gratuite** de HoldingAI, avec le compte HoldingAI (obligatoire, comme toutes les apps HoldingAI).
+App **gratuite** de L'Établi, avec le compte commun. « Résultat d'abord » : sans compte, l'app ouvre un essai avec les fiches toutes prêtes (`demo.js`) — on fait sa prédiction, puis le dessin d'Emma se dévoile; aucune nouvelle fiche n'est préparée sans compte. Le compte se demande pour poser sa propre question (sur téléphone, d'abord l'écran d'accueil avec `Installer.demander`). Une fois connecté, sur téléphone, l'app s'utilise depuis son icône (`Installer.verifier`).
 
 - **lepourquoi.ai** : le site. La page d'accueil suit le gabarit commun des sites de L'Établi (11 sections : menu, accueil, problème, comment ça marche, l'app à l'écran, Emma, confiance, prix, questions, dernier appel, pied de page), plus les pages confidentialité, conditions, comment ça marche, Emma et questions. www redirige vers lepourquoi.ai.
 - **app.lepourquoi.ai** : l'app installable.

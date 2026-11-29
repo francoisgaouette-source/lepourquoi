@@ -1,21 +1,23 @@
-// Le Pourquoi : compte HoldingAI obligatoire (norme commune à toutes les apps HoldingAI).
-// Démarrage commun (holdingai.js) : retour de chez Philippe, puis le compte suit. Sans session : barrière de Philippe (porte.js).
-(async () => {
+// Le Pourquoi : le compte HoldingAI (le même pour toutes les apps de L'Établi).
+// « Résultat d'abord » (29 novembre 2026) : la première visite montre tout de suite une fiche, dans le navigateur,
+// sans compte ni installation. Le compte se demande seulement quand la personne veut poser sa propre question.
+// window.LP_COMPTE : une promesse que app.js attend avant de démarrer → { session, essai, bloque }.
+window.LP_REGLAGES_INSTALLER = { nom: "Le Pourquoi", personnage: "Emma", portrait: "/emma.webp", marque: "#0A3179", douce: "#DBDAD8", tu: true };
+window.LP_COMPTE = (async () => {
   "use strict";
-  // Sur téléphone : l'app s'utilise depuis l'écran d'accueil (règle commune de L'Établi, installer.js).
-  // Passent toujours : le retour de connexion du compte et les liens d'invitation (?hai=…) reçus d'un proche.
+  // Passent toujours l'écran d'accueil : le retour de connexion du compte et les liens d'invitation (?hai=…) reçus d'un proche.
   const exception = (HoldingAI.estRetour && HoldingAI.estRetour()) || new URLSearchParams(location.search).has("hai");
-  if (window.Installer && !Installer.verifier({ nom: "Le Pourquoi", personnage: "Emma", portrait: "/emma.webp",
-    marque: "#0A3179", douce: "#DBDAD8", tu: true, exception })) { window.LP_INSTALLER = true; return; }
-  const dep = await HoldingAI.demarrer({ obligatoire: true });
-  if (dep.redirection) return;
+  let dep = { session: null };
+  try { dep = await HoldingAI.demarrer({ obligatoire: false }); } catch (e) { dep = { session: null, erreur: e }; }
+  if (dep.redirection) return { session: null, bloque: true };
+  // Avec un compte, sur téléphone, l'app s'utilise depuis l'écran d'accueil (règle du 28 novembre, installer.js).
+  if (dep.session && window.Installer && !Installer.verifier(Object.assign({ exception }, window.LP_REGLAGES_INSTALLER))) {
+    return { session: dep.session, bloque: true };
+  }
   window.HOLDINGAI_PORTE = {
     app: "le-pourquoi", nomApp: "Le Pourquoi", personnage: "Emma",
     connecte: !!dep.session, prenom: dep.session ? dep.session.nom : "",
     surDeconnexion: () => { HoldingAI.deconnexion(); location.reload(); },
   };
-  if (!dep.session) {
-    window.HOLDINGAI_PORTE.barriere = true;
-    if (window.HoldingAIPorte) HoldingAIPorte.barriere();
-  }
+  return { session: dep.session, essai: !dep.session, bloque: false };
 })();
