@@ -1,5 +1,6 @@
 // Le Pourquoi : une notion expliquée en une minute, avec un dessin qui se construit étape par étape.
 (() => {
+if (window.LP_INSTALLER) return; // écran « Mets l'app sur ton écran d'accueil » affiché (compte.js) : l'app ne démarre pas
 const C = window.TT_CONFIG || {};
 const DEMO = !C.supabaseUrl;
 const $ = id => document.getElementById(id);

@@ -2,6 +2,11 @@
 // Démarrage commun (holdingai.js) : retour de chez Philippe, puis le compte suit. Sans session : barrière de Philippe (porte.js).
 (async () => {
   "use strict";
+  // Sur téléphone : l'app s'utilise depuis l'écran d'accueil (règle commune de L'Établi, installer.js).
+  // Passent toujours : le retour de connexion du compte et les liens d'invitation (?hai=…) reçus d'un proche.
+  const exception = (HoldingAI.estRetour && HoldingAI.estRetour()) || new URLSearchParams(location.search).has("hai");
+  if (window.Installer && !Installer.verifier({ nom: "Le Pourquoi", personnage: "Emma", portrait: "/emma.webp",
+    marque: "#4D7A12", douce: "#E6ECDE", tu: true, exception })) { window.LP_INSTALLER = true; return; }
   const dep = await HoldingAI.demarrer({ obligatoire: true });
   if (dep.redirection) return;
   window.HOLDINGAI_PORTE = {
