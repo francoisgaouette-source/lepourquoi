@@ -10,8 +10,9 @@ COURRIEL = 'bonjour@lepourquoi.ai'
 # Le portrait officiel d'Emma (le même dans toutes les apps de L’Établi).
 EMMA_URL = 'https://compte.letabli.ai/personnages/emma.webp'
 EMMA = f'''<img src="{EMMA_URL}" alt="" width="320" height="320" decoding="async" style="border-radius:50%;object-fit:cover">'''
-# Le symbole du Pourquoi : un point d'interrogation vert, épais et arrondi, dont le point est un rond orange.
-SYMBOLE = '''<svg class="symbole" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M9.5 11a6.5 6.5 0 1 1 9.4 5.8c-2 1-2.9 2.3-2.9 4.4" fill="none" stroke="var(--marque)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="27.6" r="3.1" fill="#E8743B"/></svg>'''
+# Le symbole du Pourquoi (maquettes de L’Établi) : un point d'interrogation bleu encre et une étincelle orange. Ne pas recolorer.
+SYMBOLE_SVG = '''<svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><path d="M17 21a13 13 0 1 1 20 11c-4 3-5 5-5 9v3" fill="none" stroke="#0A3179" stroke-width="8" stroke-linecap="round"/><circle cx="32" cy="55" r="5" fill="#0A3179"/><path d="M50 32l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#D9662F"/></svg>'''
+SYMBOLE = f'<span class="symb">{SYMBOLE_SVG}</span>'
 # Le petit établi de la signature commune.
 ETABLI = '''<svg width="12" height="12" viewBox="0 0 64 64" aria-hidden="true"><rect x="40" y="10" width="14" height="10" rx="2" fill="#B8954A"/><rect x="45" y="20" width="4" height="4" fill="#B8954A"/><rect x="4" y="24" width="56" height="9" rx="2.5" fill="currentColor"/><rect x="10" y="33" width="6" height="25" rx="1.5" fill="currentColor"/><rect x="48" y="33" width="6" height="25" rx="1.5" fill="currentColor"/><rect x="16" y="45" width="32" height="4" fill="currentColor"/><rect x="2" y="27" width="5" height="12" rx="1.5" fill="#B8954A"/></svg>'''
 ACTION = 'Commencer'  # app gratuite : le même libellé partout sur le site
@@ -19,7 +20,7 @@ ACTION = 'Commencer'  # app gratuite : le même libellé partout sur le site
 # Le menu commun des sites de L’Établi : toujours ces quatre liens, dans cet ordre.
 MENU = [('#comment', 'Comment ça marche'), ('#personnage', 'Emma'), ('#prix', 'Prix'), ('#questions', 'Questions')]
 
-def page(chemin, titre, description, corps):
+def page(chemin, titre, description, corps, haut=''):
     base = '' if chemin == '/' else '/'
     liens = ''.join(f'<a href="{base}{a}">{t}</a>' for a, t in MENU)
     return f'''<!DOCTYPE html>
@@ -33,15 +34,16 @@ def page(chemin, titre, description, corps):
 <meta property="og:description" content="{description}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lepourquoi.ai{chemin}">
-<meta name="theme-color" content="#ffd84d">
+<meta name="theme-color" content="#01173A">
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
+<div class="nuit">
 <header id="entete" class="nav"><div class="wrap">
-  <a class="logo" href="/">{SYMBOLE}<span>Le Pourquoi</span></a>
+  <a class="logo" href="/"><b>{SYMBOLE}Le Pourquoi</b><i>Fait à L’Établi</i></a>
   <nav class="liens" aria-label="Sections">{liens}</nav>
   <div class="droite">
     <details class="menu"><summary>Menu</summary><nav aria-label="Sections" onclick="this.parentNode.open = false">{liens}</nav></details>
@@ -49,6 +51,7 @@ def page(chemin, titre, description, corps):
     <a class="btn marque petit" href="{APP}">{ACTION}</a>
   </div>
 </div></header>
+{haut}</div>
 <main>
 {corps}
 </main>
@@ -129,21 +132,35 @@ SCHEMA_ATELIER = '''<svg viewBox="0 0 400 260" aria-hidden="true">
 VIGNETTES = ''.join(f'<span class="m-vign{" on" if i == 1 else ""}"><i>{i+1:02d}</i>{t}</span>' for i, t in enumerate(['La lumière blanche entre', 'Les couleurs se séparent', 'Rebond au fond de la goutte', 'Un angle de 42 degrés']))
 # La page d'accueil suit le gabarit commun des sites de L’Établi (11 sections, dans cet ordre).
 QR_HTML = ''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in QR)
-ACCUEIL = f'''<section id="accueil" class="hero"><div class="wrap">
+# Le haut de la page d'accueil (maquettes de L’Établi) : sur le même fond de nuit que le menu.
+# À droite, une carte crème qui montre une fiche de l'app (l'arc-en-ciel, étape par étape) et la carte penchée d'Emma.
+def mini(etape):
+    # Le dessin de l'arc-en-ciel, tel qu'il est à une étape de la fiche (0, 1 ou 2)
+    s = '<svg viewBox="0 0 400 260" aria-hidden="true"><circle cx="46" cy="44" r="20" fill="#f5b700" fill-opacity=".35" stroke="#f5b700" stroke-width="5"/><line x1="70" y1="56" x2="166" y2="100" stroke="#f5b700" stroke-width="8" stroke-linecap="round"/><circle cx="228" cy="136" r="70" fill="#5fb3e8" fill-opacity=".3" stroke="#5fb3e8" stroke-width="5"/>'
+    if etape >= 1: s += '<line x1="166" y1="100" x2="290" y2="112" stroke="#e23d3d" stroke-width="7" stroke-linecap="round"/><line x1="166" y1="100" x2="284" y2="162" stroke="#7b4ddb" stroke-width="7" stroke-linecap="round"/>'
+    if etape >= 2: s += '<line x1="290" y1="112" x2="196" y2="192" stroke="#e23d3d" stroke-width="7"/><line x1="284" y1="162" x2="206" y2="198" stroke="#7b4ddb" stroke-width="7"/><line x1="196" y1="192" x2="74" y2="232" stroke="#e23d3d" stroke-width="7" stroke-linecap="round"/><line x1="206" y1="198" x2="82" y2="246" stroke="#7b4ddb" stroke-width="7" stroke-linecap="round"/><circle cx="56" cy="240" r="12" fill="#1d1b18"/>'
+    return s + '</svg>'
+HAUT = f'''<header id="accueil" class="hero"><div class="wrap">
   <div>
-    <h1>C'est quoi, et comment ça marche&nbsp;?</h1>
+    <h1>C’est quoi, et comment ça marche&nbsp;?</h1>
     <p class="lead">Tape une chose qui t'intrigue. Emma te l'explique en une minute, avec un dessin qui se construit sous tes yeux, et elle te le lit à voix haute.</p>
-    <div class="actions"><a class="btn marque" href="{APP}">{ACTION}</a><a class="btn clair" href="#comment">Comment ça marche</a></div>
+    <div class="actions"><a class="cta" href="{APP}">Poser une question</a><a class="btn fantome" href="#comment">Comment ça marche</a></div>
+    <p class="rassure">Gratuit · Avec ton compte · Sur téléphone, ajoute Le Pourquoi à ton écran d'accueil; sur ordinateur, il s'ouvre dans le navigateur.</p>
   </div>
-  <div class="carte" aria-label="Exemple de fiche">
-    <span class="tag">Surprise du jour</span>
-    <h3>Un arc-en-ciel</h3>
-    <div class="dit">{EMMA}<div class="bulle"><small>Emma t'explique le concept</small>Chaque goutte de pluie trie la lumière par couleur et te la renvoie.</div></div>
-    {SCHEMA}
+  <div class="ecran" role="img" aria-label="Aperçu de l'app : la fiche de l'arc-en-ciel, étape par étape, et Emma, ta guide">
+    <div class="app" aria-hidden="true">
+      <div class="points"><i></i><i></i><i></i></div>
+      <h4>Un arc-en-ciel, étape par étape</h4>
+      <div class="pas">{mini(0)}<div><b><span>1</span>La lumière entre</b><p>La lumière du soleil semble blanche, mais elle mélange toutes les couleurs.</p></div></div>
+      <div class="pas">{mini(1)}<div><b><span>2</span>Les couleurs se séparent</b><p>En entrant dans la goutte, chaque couleur se plie un peu différemment.</p></div></div>
+      <div class="pas">{mini(2)}<div><b><span>3</span>Rebond, puis un arc</b><p>La lumière rebondit au fond de la goutte et ressort vers toi.</p></div></div>
+    </div>
+    <div class="carte-emma" aria-hidden="true"><img src="{EMMA_URL}" alt="" width="150" height="150"><b>Emma · Ta guide</b><i></i></div>
   </div>
-</div></section>
+</div></header>
+'''
 
-<section id="probleme" class="bande"><div class="wrap texte">
+ACCUEIL = f'''<section id="probleme" class="bande"><div class="wrap texte">
   <h2>Tu voulais juste comprendre</h2>
   <p>Tu te demandes comment marche le GPS. Tu cherches, et tu tombes sur un article interminable, une vidéo qui commence par une pub ou une explication pleine de mots que personne ne t'explique.</p>
   <p>Au bout d'un moment, tu en sais plus sur le sujet… mais tu n'as toujours pas l'idée clé, celle qui fait « ah, c'est donc ça&nbsp;! ».</p>
@@ -211,7 +228,7 @@ ACCUEIL = f'''<section id="accueil" class="hero"><div class="wrap">
 
 <section id="prix" class="bande"><div class="wrap texte" style="text-align:center">
   <h2>Gratuit. Pour vrai.</h2>
-  <p>Le Pourquoi ne coûte rien. Ouvre l'app dans ton navigateur et ajoute-la à ton écran d'accueil. Tu entres avec ton compte, le même pour toutes les apps de L’Établi.</p>
+  <p>Le Pourquoi ne coûte rien, et il n'y a rien à télécharger dans un magasin d'apps. Sur téléphone, ajoute-le à ton écran d'accueil; sur ordinateur, il s'ouvre dans le navigateur. Tu entres avec ton compte, le même pour toutes les apps de L’Établi.</p>
   <p class="petit">Pour garder l'app gratuite, il y a une limite raisonnable de nouvelles fiches par jour et par appareil.</p>
   <p><a class="btn marque" href="{APP}">{ACTION}</a></p>
 </div></section>
@@ -221,7 +238,7 @@ ACCUEIL = f'''<section id="accueil" class="hero"><div class="wrap">
   {QR_HTML}
 </div></section>
 
-<section id="appel" class="bande appel"><div class="wrap texte" style="text-align:center">
+<section id="appel" class="bande appel nuit"><div class="wrap texte" style="text-align:center">
   <div class="portrait petit">{EMMA}</div>
   <p class="phrase">« Alors, qu'est-ce qui t'intrigue aujourd'hui&nbsp;? »</p>
   <p><a class="btn marque" href="{APP}">{ACTION}</a></p>
@@ -239,7 +256,7 @@ INTROUVABLE = f'''<section class="bande"><div class="wrap narrow" style="text-al
 </div></section>'''
 
 FICHIERS = {
-  'index.html': page('/', "Le Pourquoi : c'est quoi, et comment ça marche ?", "Emma t'explique n'importe quelle notion en une minute, avec un dessin qui se construit et sa voix. Gratuit.", ACCUEIL),
+  'index.html': page('/', "Le Pourquoi : c'est quoi, et comment ça marche ?", "Emma t'explique n'importe quelle notion en une minute, avec un dessin qui se construit et sa voix. Gratuit.", ACCUEIL, HAUT),
   'comment-ca-marche.html': page('/comment-ca-marche', "Comment ça marche · Le Pourquoi", "Une question, une fiche d'une minute : le concept, le dessin étape par étape et la voix d'Emma. Installer l'app.", COMMENT),
   'emma.html': page('/emma', "Emma · Le Pourquoi", "Emma, la curieuse sympathique qui t'explique comment tout marche.", EMMA_PAGE),
   'questions.html': page('/questions', "Questions · Le Pourquoi", "Gratuit, compte, voix d'Emma, niveaux, fiabilité : les réponses aux questions fréquentes.", QUESTIONS),

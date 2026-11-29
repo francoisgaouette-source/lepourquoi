@@ -1,4 +1,4 @@
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141310);--ink:light-dark(#191714,#f4f1ea);--soft:light-dark(#5d584f,#b9b2a5);--sun:light-dark(#ffd84d,#3a300c);--sun2:light-dark(#ffe98f,#4a3d10);--sunInk:light-dark(#191714,#ffe27a);--card:light-dark(#ffffff,#1f1d19);--line:light-dark(#e9e3d3,#36322b);--tint:light-dark(#fff7d6,#2a2618);--coral:light-dark(#e8462a,#ff7a5c);--marque:light-dark(#4D7A12,#619917);--surMarque:light-dark(#ffffff,#141310);--douce:light-dark(#E6ECDE,#232a1c)}
+:root{color-scheme:light dark;--bg:light-dark(#FAF3E6,#0b1326);--ink:light-dark(#1d1b18,#f3eee4);--soft:light-dark(#5f5a52,#a9b1c4);--sun:light-dark(#0A3179,#2b4f9c);--sun2:light-dark(#DBDAD8,#1a2440);--sunInk:#FAF3E6;--card:light-dark(#fffdf8,#121c33);--line:light-dark(#e6ded2,#26324d);--tint:light-dark(#DBDAD8,#16203a);--coral:light-dark(#C4511B,#e0773f);--marque:light-dark(#0A3179,#8fb0f0);--surMarque:light-dark(#FAF3E6,#0b1326);--douce:light-dark(#DBDAD8,#1a2440);--acc:#C4511B;--orange:light-dark(#D9662F,#e0773f);--nuit:#01173A}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
@@ -9,30 +9,11 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,18px)}
 .narrow{max-width:760px}
-header.nav{background:var(--sun);color:var(--sunInk)}
-header.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font:700 19px Fraunces,Georgia,serif;text-decoration:none}
-.logo svg,.logo img{width:32px;height:32px;flex:none}
-nav.liens{display:flex;gap:4px;flex-wrap:wrap}
-nav.liens a{text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:999px}
-nav.liens a:hover,nav.liens a[aria-current]{background:var(--sun2)}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:0 24px;min-height:50px;font:700 17px Fraunces,Georgia,serif;text-decoration:none;border:2px solid var(--ink)}
-.btn.plein{background:var(--ink);color:var(--bg)}
-.btn.clair{background:transparent;color:var(--ink)}
-.hero{background:var(--sun);color:var(--sunInk);padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,80px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero p.lead{font-size:clamp(18px,2.2vw,21px);max-width:34ch;margin:0 0 24px}
-.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
-.hero .btn.plein{background:var(--sunInk);color:var(--sun);border-color:var(--sunInk)}
-.hero .btn.clair{color:var(--sunInk);border-color:var(--sunInk)}
-.carte{background:var(--card);color:var(--ink);border-radius:22px;padding:20px;box-shadow:0 14px 40px rgba(0,0,0,.14)}
-.carte .tag{display:inline-block;background:#ffe7e1;color:#c43a20;border-radius:999px;padding:3px 10px;font-weight:700;font-size:13px}
-.carte h3{font-size:26px;margin:10px 0 12px}
 .dit{display:flex;gap:12px;align-items:flex-start}
 .dit svg,.dit img{width:52px;height:52px;flex:none}
 .bulle{background:var(--tint);border-radius:16px;padding:10px 14px;font:700 18px/1.3 Fraunces,Georgia,serif}
 .bulle small{display:block;color:var(--coral);font-size:12.5px;margin-bottom:2px}
-.carte svg.schema{display:block;width:100%;height:auto;margin-top:14px;background:light-dark(#fbf8ef,#191814);border-radius:14px}
 section.bande{padding:clamp(40px,6vw,80px) 0}
 section.bande.teinte{background:var(--tint)}
 .grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px}
@@ -59,14 +40,8 @@ html{scroll-behavior:smooth}
 section[id]{scroll-margin-top:12px}
 .texte{max-width:690px}
 .droite{display:flex;align-items:center;gap:14px}
-.connexion{font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
-.connexion:hover{text-decoration:underline}
-.btn.marque{background:var(--marque);color:var(--surMarque);border-color:var(--marque)}
-.btn.marque:hover{filter:brightness(1.08)}
 .btn.petit{min-height:40px;padding:0 18px;font-size:15px}
-.hero .btn.marque{background:var(--marque);color:var(--surMarque);border-color:var(--marque)}
 details.menu{display:none;position:relative;border:0;padding:0;margin:0;background:none}
-details.menu summary{list-style:none;font:700 15px "Nunito Sans",sans-serif;padding:8px 12px;border-radius:999px;border:1.5px solid currentColor}
 details.menu summary::-webkit-details-marker{display:none}
 details.menu nav{position:absolute;left:0;top:calc(100% + 8px);z-index:5;display:flex;flex-direction:column;min-width:210px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.16)}
 details.menu nav a{text-decoration:none;font-weight:700;padding:10px 12px;border-radius:10px}
@@ -85,21 +60,17 @@ details.menu nav a:hover{background:var(--tint)}
 .dit.grande .bulle{font-size:21px;max-width:30ch}
 .suite-lien{margin:20px 0 0;font-weight:700}
 .petit{font-size:15px;color:var(--soft)}
-.appel{background:var(--sun);color:var(--sunInk)}
 .appel .phrase{font:700 clamp(22px,3vw,30px)/1.25 Fraunces,Georgia,serif;margin:0 0 20px}
 #confiance .bloc p{margin-top:4px}
 footer#pied{background:var(--card);border-top:1.5px solid var(--line);padding:36px 0 44px;color:var(--soft);font-size:15px}
 footer#pied .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
 .signature{display:flex;align-items:center;gap:12px}
-.signature svg.symbole{width:36px;height:36px}
 .sig-nom{font:800 22px/1.1 Fraunces,Georgia,serif;color:var(--ink)}
 .sig-etabli{display:flex;align-items:center;gap:5px;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .liens-pied{display:flex;gap:18px;flex-wrap:wrap}
 footer#pied a{text-decoration:none;color:var(--ink)}footer#pied a:hover{text-decoration:underline}
 .copy{flex-basis:100%;margin:0;font-size:14px}
-@media(max-width:900px){header.nav nav.liens{display:none}details.menu{display:block}}
 @media(max-width:760px){.hero .wrap,.emma-grand{grid-template-columns:1fr}.emma-grand .portrait{max-width:200px}}
-@media(max-width:480px){header.nav .wrap{gap:10px}.logo span{display:none}.droite{gap:10px}.btn.petit{padding:0 14px}}
 /* Maquette de la fiche (section « L'app à l'écran ») : le dessin annoté, l'étape à côté, la bande d'étapes */
 .maquette{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:"plan etape" "bande bande";gap:14px;margin:24px 0 32px;background:var(--tint);border-radius:26px;padding:clamp(12px,2vw,20px)}
 .m-plan,.m-etape{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px}
@@ -113,7 +84,7 @@ footer#pied a{text-decoration:none;color:var(--ink)}footer#pied a:hover{text-dec
 .m-toile svg{display:block;width:100%;height:auto;color:var(--ink)}
 .m-lab{font:700 13px "Nunito Sans",sans-serif;fill:currentColor}
 .m-lab.cle{fill:#c2551c;font-weight:800}
-.m-trait{fill:none;stroke:#E8743B;stroke-width:2.6;stroke-linecap:round}
+.m-trait{fill:none;stroke:#D9662F;stroke-width:2.6;stroke-linecap:round}
 .m-num{flex:none;width:48px;height:48px;border-radius:50%;background:var(--sun);color:var(--sunInk);display:grid;place-items:center;font:800 19px Fraunces,Georgia,serif}
 .m-et-tete b{display:block;font:800 21px/1.1 Fraunces,Georgia,serif;text-transform:uppercase}
 .m-etape p{margin:4px 0 6px;font-size:16px}
@@ -128,4 +99,54 @@ footer#pied a{text-decoration:none;color:var(--ink)}footer#pied a:hover{text-dec
 .m-vign.on{border-color:var(--sun);box-shadow:0 0 0 2px var(--sun)}.m-vign.on i{background:var(--sun);color:var(--sunInk)}
 .legendes{grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr))}
 @media(max-width:760px){.maquette{grid-template-columns:minmax(0,1fr);grid-template-areas:"plan" "bande" "etape"}.m-bande{grid-template-columns:repeat(4,minmax(150px,1fr));overflow-x:auto}}
-@media(max-width:480px){header.nav .wrap{flex-wrap:nowrap;gap:8px}.droite{gap:8px}.connexion{font-size:14px}.btn.petit{font-size:14px;padding:0 12px}details.menu summary{padding:7px 10px;font-size:14px}}
+
+/* ---- Maquettes de L’Établi : haut de site sur fond de nuit (bleu encre), bouton orange, cartes crème ---- */
+.nuit{background:radial-gradient(120% 90% at 20% 15%,#0A3179 0%,#01173A 58%,#000f29 100%);color:#FAF3E6}
+header.nav{color:#FAF3E6}
+header.nav .wrap{display:flex;align-items:center;gap:22px;min-height:84px;padding-top:14px;padding-bottom:6px;max-width:1240px}
+.symb{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:9px;background:#FAF3E6}
+.logo{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;flex:none;margin-right:auto}
+.logo b{display:flex;align-items:center;gap:10px;font:800 30px/1 Fraunces,Georgia,serif}
+.logo i{font:italic 500 15px Fraunces,Georgia,serif;opacity:.85;margin:4px 0 0 46px}
+nav.liens{display:flex;gap:22px}
+nav.liens a{text-decoration:none;font:600 16px Fraunces,Georgia,serif;padding:10px 0;opacity:.92}
+nav.liens a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#D9662F}
+.connexion{flex:none;border:1.5px solid #D9662F;border-radius:10px;padding:8px 14px;font:600 16px Fraunces,Georgia,serif;text-decoration:none;white-space:nowrap}
+.connexion:hover{background:rgb(217 102 47/.15)}
+.btn.marque{background:var(--acc);color:#fff;border-color:var(--acc);border-radius:12px}
+.btn.marque:hover{filter:brightness(1.08)}
+.btn.petit{min-height:42px;padding:0 16px;font-size:16px}
+.btn.plein{background:var(--ink);color:var(--bg)}
+.btn.clair{background:transparent;color:var(--ink)}
+details.menu summary{list-style:none;font:600 15px Fraunces,Georgia,serif;padding:8px 12px;border-radius:10px;border:1.5px solid rgb(250 243 230/.5)}
+.hero{padding:clamp(28px,5vw,60px) 0 clamp(44px,6vw,84px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.3fr);gap:clamp(28px,4vw,48px);align-items:center;max-width:1240px}
+.hero h1{font-size:clamp(40px,5.4vw,70px);line-height:1.02;letter-spacing:-.01em;margin:0 0 20px;color:#FAF3E6}
+.hero p.lead{font-size:clamp(17px,2vw,20px);max-width:32em;margin:0 0 26px;opacity:.9}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.cta{display:inline-flex;align-items:center;min-height:58px;padding:0 28px;border-radius:14px;background:var(--acc);color:#fff;font:700 22px Fraunces,Georgia,serif;text-decoration:none;box-shadow:0 10px 24px rgb(0 0 0/.25)}
+.cta:hover{filter:brightness(1.08)}
+.btn.fantome{border:0;color:#FAF3E6;font:600 17px Fraunces,Georgia,serif;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#D9662F;padding:0 6px}
+.rassure{font-size:14.5px;opacity:.82;margin:18px 0 0;max-width:34em}
+.ecran{display:grid;grid-template-columns:minmax(0,1fr) 156px;gap:16px;align-items:center}
+.ecran .app{background:#FAF3E6;color:#1d1b18;border-radius:16px;padding:14px 18px 6px;box-shadow:0 18px 40px rgb(0 0 0/.35)}
+.ecran .points{display:flex;gap:6px;margin-bottom:8px}.ecran .points i{width:10px;height:10px;border-radius:50%;background:#e5534b}.ecran .points i+i{background:#e8b030}.ecran .points i+i+i{background:#3fae5a}
+.ecran h4{font:800 22px/1.12 Fraunces,Georgia,serif;margin:0 0 6px;color:#0A3179}
+.pas{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid #e6ded2}
+.pas svg{width:112px;height:auto;aspect-ratio:400/260;background:#fbf8ef;border:1px solid #e6ded2;border-radius:9px;display:block}
+.pas b{display:flex;align-items:center;gap:8px;font:800 17px/1.15 Fraunces,Georgia,serif}
+.pas b span{flex:none;width:24px;height:24px;border-radius:50%;background:#D9662F;color:#fff;display:grid;place-items:center;font-size:13px}
+.pas p{margin:3px 0 0;font-size:14px;line-height:1.35;color:#4f4a43}
+.carte-emma{background:#FAF3E6;color:#1d1b18;border-radius:16px;padding:12px;text-align:center;transform:rotate(3deg);box-shadow:0 14px 30px rgb(0 0 0/.35)}
+.carte-emma img{width:100%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;background:#DBDAD8;display:block}
+.carte-emma b{display:block;font:800 17px/1.2 Fraunces,Georgia,serif;margin-top:8px;color:#0A3179}
+.carte-emma i{display:block;width:60%;height:3px;background:#D9662F;border-radius:2px;margin:6px auto 0}
+.appel.nuit{color:#FAF3E6}
+.appel .portrait{background:rgb(250 243 230/.12)}
+.signature .symb{width:40px;height:40px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--line)}
+@media(max-width:1060px){nav.liens{display:none}details.menu{display:block}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){header.nav .wrap{gap:10px;flex-wrap:nowrap}.logo b{font-size:23px;gap:8px}.logo .symb{width:30px;height:30px}.logo .symb svg{width:23px;height:23px}.logo i{font-size:12.5px;margin-left:38px}.droite{gap:8px}.btn.petit{display:none}.connexion{padding:7px 10px;font-size:15px}details.menu summary{padding:7px 10px;font-size:14px}
+  .ecran{grid-template-columns:minmax(0,1fr) 100px;gap:10px}.ecran .app{padding:12px 12px 4px}.ecran h4{font-size:19px}.pas{grid-template-columns:78px minmax(0,1fr);gap:9px}.pas svg{width:78px}.pas b{font-size:15px}.pas p{font-size:13px}.carte-emma{padding:7px}.carte-emma b{font-size:12.5px}.cta{font-size:19px;padding:0 20px}}
+@media(max-width:560px){.logo b{font-size:20px;gap:7px}.logo .symb{width:28px;height:28px;border-radius:8px}.logo .symb svg{width:21px;height:21px}.logo i{font-size:12px;margin-left:35px}.droite{gap:6px}.connexion{padding:6px 9px;font-size:14px}details.menu summary{padding:6px 9px;font-size:13.5px}
+  .ecran{grid-template-columns:minmax(0,1fr) 86px}.pas{grid-template-columns:62px minmax(0,1fr)}.pas svg{width:62px}.carte-emma b{font-size:11.5px}}
