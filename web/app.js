@@ -54,6 +54,7 @@ async function callFiche(body) {
 }
 
 function loadingCard(q, lbl) {
+  allerDecouvrir();
   $('card').innerHTML = `<div class="loading" aria-label="Préparation de la fiche"><div class="meta"><span class="qui">${EMMA}${lbl?`<span class="tag">${esc(lbl)}</span> `:''}${q ? `Emma dessine ta fiche sur « ${esc(q)} »…` : 'Emma prépare la surprise du jour…'}</span></div><div class="bar" style="width:50%;height:34px"></div><div class="bar" style="width:88%"></div><div class="bar" style="width:100%;height:220px;margin-top:8px;border-radius:18px"></div><div class="bar" style="width:70%"></div></div>`;
 }
 
@@ -179,7 +180,8 @@ const markers = () => Object.keys(COL).map(k => `<marker id="ah-${k}" viewBox="0
 
 /* ---------- Fiche ---------- */
 function show(d) {
-  cur = d; step = 0; $('err').textContent = '';
+  if (d.kind !== 'daily') allerDecouvrir();
+  cur = d; step = 0; $('err').textContent = ''; renderHist();
   const et = d.curseur.etats, mid = Math.floor((et.length-1)/2);
   // Essai sans compte : d'abord une prédiction, puis le dessin d'Emma se dévoile
   const pred = ESSAI && d.verif && Array.isArray(d.verif.choix) && d.verif.choix.length > 1;
@@ -432,16 +434,40 @@ function saveHist(d, q, niveau) {
   ls.set('lp-hist', hist); renderHist();
 }
 function renderHist() {
-  $('hist').hidden = !hist.length;
-  $('hl').innerHTML = hist.map((x,i) => `<button type="button" data-i="${i}">${esc(x.contenu?.titre || x.question)}${niv(x.niveau) !== 'simple' ? ' · ' + NIVEAUX[niv(x.niveau)].toLowerCase() : ''}</button>`).join('');
+  const n = hist.length, ligne = (x, i) => `<button type="button" data-hist="${i}" data-i="${i}"${cur && cur.titre === (x.contenu?.titre) ? ' aria-current="true"' : ''}><b>${esc(x.contenu?.titre || x.question)}</b><small>${esc(x.contenu?.concept || '')}</small>${niv(x.niveau) !== 'simple' ? `<i>${NIVEAUX[niv(x.niveau)]}</i>` : ''}</button>`;
+  const compte = n ? `${n} explication${n > 1 ? 's' : ''} sauvegardée${n > 1 ? 's' : ''} sur cet appareil` : '';
+  $('hist').hidden = !n; $('hist-vide').hidden = !!n;
+  $('hist-compte').textContent = compte;
+  $('hl').innerHTML = hist.map(ligne).join('');
+  const panneau = `<h2>Carnet de découvertes</h2><p class="carnet-compte">${compte || 'Tes fiches se rangeront ici.'}</p><div class="carnet-liste">${hist.slice(0, 12).map(ligne).join('')}</div>${n ? '<a class="lien-carnet" href="#/carnet">Revoir tout le carnet</a>' : ''}`;
+  $('detail').innerHTML = panneau; $('liste-carnet').innerHTML = panneau;
 }
-$('hl').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  const x = hist[+b.dataset.i]; if (!x) return;
+// Ouvrir une fiche du carnet, d'où qu'on la touche
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-hist]'); if (!b) return;
+  const x = hist[+b.dataset.hist]; if (!x) return;
   touched = true; $('note').textContent = '';
   show({...x.contenu, q: x.question, level: x.niveau, kind:''});
   window.scrollTo({top:0, behavior:'smooth'});
 });
+
+/* ---------- Navigation selon l'appareil : Découvrir, Carnet, Recherche (et Compte) ---------- */
+const VUES = { '#/carnet': 'carnet', '#/recherche': 'recherche' };
+function vueCourante() { return VUES[location.hash] || 'decouvrir'; }
+function route() {
+  const vue = ESSAI ? 'essai' : vueCourante();
+  document.body.dataset.vue = vue;
+  document.querySelectorAll('[data-nav]').forEach(x => { const a = !ESSAI && x.dataset.nav === vue; x.classList.toggle('actif', a); if (a) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+  if (vue === 'recherche' && matchMedia('(hover: hover)').matches) setTimeout(() => $('q').focus({ preventScroll: true }), 50);
+}
+// Une fiche s'affiche toujours dans Découvrir
+function allerDecouvrir() { if (!ESSAI && vueCourante() !== 'decouvrir') { history.pushState(null, '', '#/'); route(); } }
+window.addEventListener('hashchange', () => { if (VUES[location.hash] || location.hash === '#/' || location.hash === '') { route(); window.scrollTo(0, 0); } });
+// Première visite : « Essayer une question » mène à la prédiction; « Se connecter » passe par l'écran d'accueil sur téléphone
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-essayer]')) { e.preventDefault(); const p = $('predire') || $('card'); p.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}, true);
+document.querySelector('.mon-compte').addEventListener('click', e => { if (ESSAI) { e.preventDefault(); e.stopImmediatePropagation(); commencer(); } }, true);
 
 /* ---------- Mise à jour automatique ---------- */
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
@@ -464,6 +490,9 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 (window.LP_COMPTE || Promise.resolve({ session: null, essai: false })).then(etat => {
   if (etat.bloque) return; // écran d'accueil (téléphone) ou passage par la page du compte
   ESSAI = !!etat.essai && !DEMO;
+  document.body.classList.toggle('connecte', !ESSAI);
+  $('compte-texte').textContent = ESSAI ? 'Se connecter' : 'Mon compte';
+  route();
   renderHist();
   if (ESSAI) {
     $('chips').innerHTML = CHIPS_ESSAI.map(c => `<button class="chip" type="button" data-q="${esc(c)}">${esc(c)}</button>`).join('');

@@ -226,3 +226,106 @@ main .wrap{max-width:1180px}
 #scene .etiquette.cle text{fill:#c2551c}
 #scene .etiquette.vise .pastille{stroke-width:2.6}
 .stage svg path.el,.stage svg circle.el,.stage svg rect.el,.stage svg ellipse.el,.stage svg polygon.el{transition:opacity .45s ease}
+
+/* ================================================================ L'app selon l'appareil (gabarit commun de L'Établi)
+   Ordinateur ≥ 1100 px : menu latéral bleu encre, espace de travail au centre, carnet à droite.
+   iPad paysage 900–1099 : le carnet à gauche, la fiche à droite. iPad portrait 700–899 : une colonne, menu dans l'en-tête.
+   Téléphone < 700 : une colonne, gros bouton « Poser une question » à portée du pouce, barre d'onglets en bas.
+   Première visite (sans compte) : la promesse et le bouton d'essai, Emma, puis la fiche d'exemple. Cibles ≥ 44 px. */
+.entete{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;background:var(--sun);color:#FAF3E6;padding:10px max(4vw,14px);padding-top:max(10px,env(safe-area-inset-top));min-height:64px}
+.logo,.ml-marque{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;min-height:44px}
+.entete .logo{margin-right:auto}
+.logo-visage{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #FAF3E6;flex:none;background:#DBDAD8}
+.logo-nom{display:flex;flex-direction:column;line-height:1.05}
+.logo-nom b{font:800 20px Fraunces,Georgia,serif}
+.logo-nom i{font:italic 500 12px Fraunces,Georgia,serif;opacity:.85;margin-top:2px}
+.mon-compte{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid rgb(250 243 230/.45);background:none;color:#FAF3E6;font-weight:700;cursor:pointer}
+.mon-compte:hover{background:rgb(250 243 230/.1)}
+.nav-entete{display:none;gap:4px}
+.nav-entete a{color:#FAF3E6;text-decoration:none;font-weight:700;padding:0 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px;opacity:.9}
+.nav-entete a.actif{background:rgb(250 243 230/.16);opacity:1}
+.menu-lateral,.onglets-bas,.liste-carnet,.detail{display:none}
+#travail{container-type:inline-size;max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,32px) max(4vw,14px) 56px}
+#travail>section{display:none}
+body[data-vue=essai] #travail>.v-essai,body[data-vue=essai] #travail>.v-decouvrir,body[data-vue=decouvrir] #travail>.v-decouvrir,body[data-vue=carnet] #travail>.v-carnet,body[data-vue=recherche] #travail>.v-recherche{display:block}
+body[data-vue=essai] #travail>.v-essai{display:grid}
+body:not([data-vue]) #travail>.v-decouvrir{display:block}
+body[data-vue=essai] .v-decouvrir .titre-vue,body[data-vue=essai] .action-bas{display:none}
+.titre-vue{font-size:clamp(26px,3.4vw,36px);margin:0 0 14px}
+.boite-question{border-radius:22px;padding:clamp(18px,3vw,30px)}
+.boite-question h1{font-size:clamp(26px,3.4vw,36px)}
+.action-bas{margin-top:18px}
+.btn-action{display:flex;align-items:center;justify-content:center;width:100%;max-width:420px;min-height:56px;border-radius:14px;background:var(--sun);color:#FAF3E6;font:700 19px Fraunces,Georgia,serif;text-decoration:none}
+.btn-action:hover{filter:brightness(1.15)}
+/* Le carnet : une liste de fiches */
+.hist-compte,.carnet-compte{color:var(--soft);font-size:14.5px;margin:0 0 10px}
+.hl,.carnet-liste{display:grid;gap:8px}
+.hl button,.carnet-liste button{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;min-height:56px;cursor:pointer;color:inherit}
+.hl button b,.carnet-liste button b{font:800 17px/1.2 Fraunces,Georgia,serif;color:var(--sun)}
+.hl button small,.carnet-liste button small{grid-column:1;color:var(--soft);font-size:14px;line-height:1.35}
+.hl button i,.carnet-liste button i{grid-row:1;grid-column:2;font-style:normal;font-size:12px;font-weight:700;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:1px 8px;align-self:start}
+.hl button:hover,.carnet-liste button:hover{border-color:var(--soft)}
+.hl button[aria-current],.carnet-liste button[aria-current]{background:var(--tint);box-shadow:inset 3px 0 0 #D9662F}
+.vide{color:var(--soft)}
+.detail h2,.liste-carnet h2{font-size:22px;margin:0 0 4px}
+.lien-carnet{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;color:var(--sun);font-weight:700}
+/* Première visite : la promesse et le bouton, Emma, puis la fiche d'exemple */
+.v-essai{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,280px);gap:18px 40px;align-items:center;padding:8px 0 28px}
+.v-essai h1{font-size:clamp(34px,4.8vw,56px);line-height:1.04;color:var(--sun);margin:0 0 14px}
+.essai-phrase{font-size:clamp(17px,2vw,19px);max-width:34em;margin:0 0 22px}
+.btn-essai{display:inline-flex;align-items:center;justify-content:center;width:100%;max-width:440px;min-height:56px;padding:0 20px;border-radius:12px;background:#C4511B;color:#fff;font:700 20px Fraunces,Georgia,serif;text-decoration:none}
+.btn-essai:hover{background:#A8441A}
+.essai-guide{display:flex;flex-direction:column;align-items:center;gap:10px}
+.essai-portrait{width:100%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:6px solid var(--card);box-shadow:0 0 0 1px var(--line);background:#DBDAD8}
+.essai-nom{background:var(--tint);border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+/* L'atelier se range en une colonne quand l'espace de travail est étroit (pas seulement l'écran) */
+@container (max-width:760px){
+  .atelier{grid-template-columns:minmax(0,1fr);grid-template-areas:"plan" "bande" "etape"}
+  .touches{display:none}
+}
+
+/* ---- Téléphone ---- */
+@media (max-width:699px){
+  body.connecte{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  body.connecte .onglets-bas{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .onglets-bas a,.onglets-bas button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;border:0;background:none;color:var(--soft);font-size:12px;font-weight:700;text-decoration:none;cursor:pointer}
+  .onglets-bas .actif{color:#C4511B}
+  body.connecte .mon-compte span{display:none}
+  .mon-compte{padding:0 12px}
+  /* le gros bouton à portée du pouce, au-dessus de la barre d'onglets */
+  body.connecte .action-bas{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:5;padding-top:10px;background:linear-gradient(transparent,var(--bg) 35%)}
+  .btn-action{max-width:none}
+  #travail{padding-top:16px}
+  /* Première visite : la promesse et le bouton d'abord, puis le petit portrait d'Emma */
+  .v-essai{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:4px}
+  .v-essai h1{font-size:34px}
+  .btn-essai{max-width:none}
+  .essai-guide{flex-direction:row;justify-content:flex-start}
+  .essai-portrait{width:56px;border-width:2px}
+}
+/* ---- iPad portrait et paysage : le menu dans l'en-tête ---- */
+@media (min-width:700px) and (max-width:1099px){
+  body.connecte .nav-entete{display:flex}
+}
+/* ---- iPad paysage : le carnet à gauche, la fiche à droite ---- */
+@media (min-width:900px) and (max-width:1099px){
+  body.connecte .cadre{display:grid;grid-template-columns:290px minmax(0,1fr)}
+  body.connecte .liste-carnet{display:block;padding:22px 14px;border-right:1px solid var(--line);position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto}
+  body.connecte #travail{max-width:none;width:100%;margin:0}
+}
+/* ---- Ordinateur : menu latéral, espace de travail, carnet à droite ---- */
+@media (min-width:1100px){
+  body.connecte .entete{display:none}
+  body.connecte .cadre{display:grid;grid-template-columns:240px minmax(0,1fr) 320px;min-height:100vh}
+  body.connecte .menu-lateral{display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;padding:22px 14px;background:var(--sun);color:#FAF3E6}
+  .menu-lateral .ml-marque{margin-bottom:18px;padding:4px 8px}
+  .menu-lateral a,.menu-lateral button{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border:0;border-radius:10px;background:none;color:#FAF3E6;font-weight:700;font-size:16px;text-decoration:none;text-align:left;cursor:pointer}
+  .menu-lateral a:hover,.menu-lateral button:hover{background:rgb(250 243 230/.08)}
+  .menu-lateral .actif{background:rgb(250 243 230/.16)}
+  .menu-lateral button[data-nav="compte"]{margin-top:auto}
+  body.connecte #travail{max-width:none;width:100%;margin:0;padding:30px 32px 60px}
+  body.connecte .detail{display:block;position:sticky;top:0;height:100vh;overflow-y:auto;padding:30px 20px;background:var(--card);border-left:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Première visite, ordinateur et iPad : Emma à gauche, la promesse et le bouton à droite */
+@media (min-width:700px){.v-essai{grid-template-columns:minmax(180px,280px) minmax(0,1fr)}.essai-guide{order:-1}}

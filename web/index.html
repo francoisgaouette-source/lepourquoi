@@ -18,29 +18,77 @@
 <link rel="stylesheet" href="/app.css">
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <div class="bar1">
-    <div class="brand"><span class="symb"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><path d="M17 21a13 13 0 1 1 20 11c-4 3-5 5-5 9v3" fill="none" stroke="#0A3179" stroke-width="8" stroke-linecap="round"/><circle cx="32" cy="55" r="5" fill="#0A3179"/><path d="M50 32l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#D9662F"/></svg></span>Le Pourquoi</div>
-    <span style="display:flex;align-items:center;gap:12px"><span class="acct"><svg class="emma" viewBox="0 0 64 64" aria-hidden="true"><path d="M9 42 Q5 12 32 9 Q59 12 55 42 L57 60 Q47 56 49 44 L15 44 Q17 56 7 60 Z" fill="#8a3b1f"/><circle cx="32" cy="34" r="21" fill="#f2c49b"/><path d="M11 33 Q13 13 32 12 Q51 13 53 33 Q47 21 34 20 Q23 21 18 27 Q15 30 11 33 Z" fill="#8a3b1f"/><circle cx="11.5" cy="38" r="3.6" fill="#f2c49b"/><circle cx="52.5" cy="38" r="3.6" fill="#f2c49b"/><circle cx="11.5" cy="43" r="1.8" fill="#e8462a"/><circle cx="52.5" cy="43" r="1.8" fill="#e8462a"/><circle cx="24" cy="36" r="2.3" fill="#191714"/><circle cx="40" cy="36" r="2.3" fill="#191714"/><path d="M20 31.5q4-2.5 8 0M36 31.5q4-2.5 8 0" fill="none" stroke="#5a2a14" stroke-width="1.8" stroke-linecap="round"/><path d="M25 46q7 6 14 0" fill="none" stroke="#191714" stroke-width="2.4" stroke-linecap="round"/><circle cx="18" cy="44" r="2.8" fill="#e8462a" opacity=".35"/><circle cx="46" cy="44" r="2.8" fill="#e8462a" opacity=".35"/></svg>avec Emma</span>
-    <button type="button" class="hai-porte-btn" data-hai-porte aria-label="Mon compte (Philippe, L’Établi)" title="Mon compte"></button></span>
-  </div>
-  <h1>C'est quoi, et comment ça marche&nbsp;?</h1>
-  <form id="f">
-    <label for="q" style="position:absolute;left:-9999px">Une chose qui t'intrigue</label>
-    <input id="q" autocomplete="off" enterkeyhint="go" placeholder="Tape une chose qui t'intrigue : un frigo, le GPS…" maxlength="160">
-    <button class="go" id="go" type="submit">Explique-moi</button>
-    <button class="surp" id="surp" type="button">Surprends-moi</button>
-  </form>
-  <div class="niv" id="niv" role="group" aria-label="Niveau d'explication"><span>Niveau</span><button type="button" data-n="simple">Simple</button><button type="button" data-n="pousse">Poussé</button><button type="button" data-n="avance">Avancé</button></div>
-  <p class="err" id="err" role="alert"></p>
-  <div class="chips" id="chips"></div>
-</div></header>
+<!-- L'app selon l'appareil (gabarit commun de L'Établi) : en-tête commun, menu latéral (ordinateur), liste du carnet
+     (iPad paysage), espace de travail, carnet à droite (ordinateur), barre d'onglets en bas (téléphone). -->
+<header class="entete">
+  <a class="logo" href="#/" aria-label="Le Pourquoi, accueil"><img class="logo-visage" src="/emma.webp" alt="" width="36" height="36"><span class="logo-nom"><b>Le Pourquoi</b><i>Fait à L’Établi</i></span></a>
+  <nav class="nav-entete" aria-label="Menu"><a data-nav="decouvrir" href="#/">Découvrir</a><a data-nav="carnet" href="#/carnet">Carnet</a><a data-nav="recherche" href="#/recherche">Recherche</a></nav>
+  <button type="button" class="mon-compte" data-hai-porte aria-label="Mon compte"><svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true"><rect x="40" y="10" width="14" height="10" rx="2" fill="#D9662F"/><rect x="45" y="20" width="4" height="4" fill="#D9662F"/><rect x="4" y="24" width="56" height="9" rx="2.5" fill="currentColor"/><rect x="10" y="33" width="6" height="25" rx="1.5" fill="currentColor"/><rect x="48" y="33" width="6" height="25" rx="1.5" fill="currentColor"/><rect x="16" y="45" width="32" height="4" fill="currentColor"/><rect x="2" y="27" width="5" height="12" rx="1.5" fill="#D9662F"/></svg><span id="compte-texte">Mon compte</span></button>
+</header>
 
-<main><div class="wrap">
-  <article class="card" id="card" aria-live="polite"></article>
-  <p class="note" id="note"></p>
-  <section class="hist" id="hist" hidden><h3>Tes dernières fiches</h3><div class="hl" id="hl"></div></section>
-</div></main>
+<div class="cadre">
+  <nav class="menu-lateral" aria-label="Menu">
+    <a class="ml-marque" href="#/"><img class="logo-visage" src="/emma.webp" alt="" width="40" height="40"><span class="logo-nom"><b>Le Pourquoi</b><i>Fait à L’Établi</i></span></a>
+    <a data-nav="decouvrir" href="#/"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 8.5-2 5-5 2 2-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Découvrir</a>
+    <a data-nav="carnet" href="#/carnet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Carnet</a>
+    <a data-nav="recherche" href="#/recherche"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Recherche</a>
+    <button type="button" data-hai-porte data-nav="compte"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4.4 4.2-6.5 8-6.5s7 2.1 8 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Mon compte</button>
+  </nav>
+  <aside class="liste-carnet" id="liste-carnet" aria-label="Carnet de découvertes"></aside>
+
+  <main id="travail">
+    <!-- Première visite (sans compte) : Emma, la promesse et le bouton d'essai -->
+    <section class="v-essai" aria-label="Bienvenue">
+      <div class="essai-texte">
+        <h1>C’est quoi, et comment ça marche&nbsp;?</h1>
+        <p class="essai-phrase">Une notion expliquée en une minute : fais ta prédiction, puis regarde le dessin d’Emma tout t’expliquer, étape par étape.</p>
+        <a class="btn-essai" href="#predire" data-essayer>Essayer une question</a>
+      </div>
+      <div class="essai-guide"><img class="essai-portrait" src="/emma.webp" alt="" width="280" height="280"><span class="essai-nom">Emma · ta guide</span></div>
+    </section>
+
+    <!-- Recherche : poser une question -->
+    <section class="v-recherche" aria-labelledby="t-recherche">
+      <div class="top boite-question"><div class="wrap">
+        <h1 id="t-recherche">Poser une question</h1>
+        <form id="f">
+          <label for="q" style="position:absolute;left:-9999px">Une chose qui t'intrigue</label>
+          <input id="q" autocomplete="off" enterkeyhint="go" placeholder="Tape une chose qui t'intrigue : un frigo, le GPS…" maxlength="160">
+          <button class="go" id="go" type="submit">Explique-moi</button>
+          <button class="surp" id="surp" type="button">Surprends-moi</button>
+        </form>
+        <div class="niv" id="niv" role="group" aria-label="Niveau d'explication"><span>Niveau</span><button type="button" data-n="simple">Simple</button><button type="button" data-n="pousse">Poussé</button><button type="button" data-n="avance">Avancé</button></div>
+        <p class="err" id="err" role="alert"></p>
+        <div class="chips" id="chips"></div>
+      </div></div>
+    </section>
+
+    <!-- Découvrir : la fiche en cours -->
+    <section class="v-decouvrir" aria-labelledby="t-decouvrir">
+      <h1 class="titre-vue" id="t-decouvrir">Mes découvertes</h1>
+      <article class="card" id="card" aria-live="polite"></article>
+      <p class="note" id="note"></p>
+      <div class="action-bas"><a class="btn-action" href="#/recherche">Poser une question</a></div>
+    </section>
+
+    <!-- Carnet : les fiches gardées sur cet appareil -->
+    <section class="v-carnet" aria-labelledby="t-carnet">
+      <h1 class="titre-vue" id="t-carnet">Carnet de découvertes</h1>
+      <section class="hist" id="hist" hidden><p class="hist-compte" id="hist-compte"></p><div class="hl" id="hl"></div></section>
+      <p class="vide" id="hist-vide">Ton carnet est vide pour l'instant. Chaque fiche que tu ouvres s'y range, sur cet appareil.</p>
+      <div class="action-bas"><a class="btn-action" href="#/recherche">Poser une question</a></div>
+    </section>
+  </main>
+
+  <aside class="detail" id="detail" aria-label="Carnet de découvertes"></aside>
+</div>
+
+<nav class="onglets-bas" aria-label="Menu">
+  <a data-nav="decouvrir" href="#/"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 8.5-2 5-5 2 2-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Découvrir</span></a>
+  <a data-nav="carnet" href="#/carnet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Carnet</span></a>
+  <a data-nav="recherche" href="#/recherche"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Recherche</span></a>
+  <button type="button" data-hai-porte data-nav="compte"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4.4 4.2-6.5 8-6.5s7 2.1 8 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Compte</span></button>
+</nav>
 
 <div class="toast" id="toast" hidden><span>Nouvelle version du Pourquoi.</span><button type="button" id="upd">Mettre à jour</button></div>
 

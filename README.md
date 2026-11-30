@@ -5,7 +5,7 @@
 App **gratuite** de L'Établi, avec le compte commun. « Résultat d'abord » : sans compte, l'app ouvre un essai avec les fiches toutes prêtes (`demo.js`) — on fait sa prédiction, puis le dessin d'Emma se dévoile; aucune nouvelle fiche n'est préparée sans compte. Le compte se demande pour poser sa propre question (sur téléphone, d'abord l'écran d'accueil avec `Installer.demander`). Une fois connecté, sur téléphone, l'app s'utilise depuis son icône (`Installer.verifier`).
 
 - **lepourquoi.ai** : le site. La page d'accueil suit le gabarit commun des sites de L'Établi (11 sections : menu, accueil, problème, comment ça marche, l'app à l'écran, Emma, confiance, prix, questions, dernier appel, pied de page), plus les pages confidentialité, conditions, comment ça marche, Emma et questions. www redirige vers lepourquoi.ai.
-- **app.lepourquoi.ai** : l'app installable.
+- **app.lepourquoi.ai** : l'app installable, rangée selon l'appareil (gabarit commun de L'Établi) : onglets Découvrir (la fiche), Carnet (les fiches gardées sur l'appareil), Recherche (poser une question) et Compte. Ordinateur : menu latéral bleu encre, fiche au centre, carnet à droite; iPad paysage : carnet à gauche, fiche à droite; iPad portrait : une colonne, menu dans l'en-tête; téléphone : une colonne, gros bouton « Poser une question » et barre d'onglets en bas. Première visite : la promesse, Emma et l'essai.
 
 Un seul projet Cloudflare Pages sert les deux : `functions/_middleware.js` envoie lepourquoi.ai vers `web/site/`. Les pages du site se génèrent avec `python3 tools/site.py`.
 
