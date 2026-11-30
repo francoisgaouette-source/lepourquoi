@@ -16,7 +16,7 @@ Un seul projet Cloudflare Pages sert les deux : `functions/_middleware.js` envoi
 | `web/` | L'app installable : `index.html`, `app.js`, `app.css`, `config.js`, `demo.js` (3 fiches d'exemple), `sw.js` (cache et mises à jour), `manifest.webmanifest`, `icons/` |
 | `worker/`, `wrangler.jsonc` | Le Worker Cloudflare qui sert `web/` à app.lepourquoi.ai |
 | `supabase/migrations/` | Tables : `cache_fiches` (une question n'est générée qu'une fois), `surprises` (une par jour), `demandes` (compteur anonyme pour les limites) |
-| `supabase/functions/fiche` | Appelle Claude pour préparer une fiche, avec les limites de coût |
+| `supabase/functions/fiche` | Appelle Claude pour préparer une fiche, avec les limites de coût. Le dessin (`scene`) : formes libres (`path`), flèches courbes (`curve`), étiquettes reliées à leur pièce (`label`), plus les formes simples; options `fill`, `sw`, `dash`. Le rendu (dégradés, ombre douce) est dans `web/app.js` (drawScene) |
 | `tests/` | Test Playwright de l'app (`python3 tests/demo.test.py`) |
 
 ## En place

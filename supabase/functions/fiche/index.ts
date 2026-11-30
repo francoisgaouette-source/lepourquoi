@@ -39,10 +39,11 @@ Rends UNIQUEMENT un objet JSON valide, sans texte autour :
 "suites":["question liée, courte", "…"]}
 "suites" : 2 à 4 questions que la personne voudra sûrement poser ensuite, formulées comme elle les taperait. Si la notion a un côté pratique, mets-le en premier (comment le choisir, le conserver, l'utiliser, le servir, éviter les erreurs, combien ça coûte…) ; sinon, des questions pour creuser ou des notions voisines. Exemple pour le champagne : « Comment conserver le champagne ? », « Comment bien servir le champagne ? », « Champagne ou mousseux : quelle différence ? ».
 Si la question elle-même est pratique (comment faire, conserver, choisir…), les étapes sont les gestes à suivre, dans l'ordre, et le dessin les montre.
-LE DESSIN (scene) est essentiel : un schéma simple et reconnaissable du mécanisme, sur une toile de 400 de large par 260 de haut (origine en haut à gauche).
+LE DESSIN (scene) est essentiel : une illustration soignée de carnet de labo, qui montre le mécanisme comme un bon manuel illustré, sur une toile de 400 de large par 260 de haut (origine en haut à gauche).
 Chaque élément a "t" (type), "c" (couleur, entre guillemets, parmi ${COULEURS.map((c) => `"${c}"`).join(", ")}) et "step" (index de l'étape où il apparaît ; 0 = visible dès le début).
-Types : {"t":"circle","x","y","r"} ; {"t":"rect","x","y","w","h"} (x,y = coin haut gauche) ; {"t":"ellipse","x","y","rx","ry"} ; {"t":"poly","pts":[[x,y],…]} pour une forme fermée ; {"t":"line","x1","y1","x2","y2"} ; {"t":"arrow","x1","y1","x2","y2"} pour un flux ou un mouvement ; {"t":"text","x","y","s":"étiquette de 1 à 3 mots"} (x = centre du texte, environ 7 unités de large par lettre).
-Règles du dessin : 12 à 28 éléments ; objets du réel dessinés par formes simples (une maison, un soleil, une batterie, une goutte…) ; des flèches pour ce qui circule ; chaque étape ajoute 2 à 6 éléments qui montrent ce qu'elle dit ; étiquette les pièces principales ; tout reste entre x 10 et 390, y 14 et 250 ; aucune étiquette ne chevauche une autre, ne déborde de la toile ni ne se pose sur une flèche ; laisse de l'air.
+Types : {"t":"path","d":"M… C… Q… A… Z"} pour dessiner un objet avec une forme libre (commandes SVG M L H V C S Q T A Z, coordonnées absolues de la toile) ; {"t":"circle","x","y","r"} ; {"t":"ellipse","x","y","rx","ry"} ; {"t":"rect","x","y","w","h","rx"} (x,y = coin haut gauche, rx = coins arrondis) ; {"t":"poly","pts":[[x,y],…]} ; {"t":"line","x1","y1","x2","y2"} ; {"t":"arrow","x1","y1","x2","y2"} pour un flux en ligne droite ; {"t":"curve","x1","y1","cx","cy","x2","y2"} pour un flux courbe (cx,cy = point de contrôle), avec une pointe à la fin ; {"t":"label","x","y","s":"nom de 1 à 3 mots","px","py"} : le nom dans une pastille centrée sur x,y, relié par un trait fin au point px,py de la pièce qu'il nomme ; {"t":"text","x","y","s"} pour un court texte sans pastille (un chiffre, une unité).
+Options de style : "fill":"plein" (couleur franche, pour un objet solide), "clair" (par défaut, teinte transparente, pour un volume, de l'eau, de l'air) ou "aucun" (seulement le contour, pour un tuyau, un rayon, une onde) ; "sw" = épaisseur du trait, de 1 à 8 ; "dash":true pour un trait pointillé (un signal, un trajet invisible, un retour). Le rendu ajoute tout seul des dégradés, des contours un peu plus foncés et une ombre douce.
+Règles du dessin : 20 à 45 éléments ; dessine de VRAIS objets reconnaissables, composés de plusieurs formes (un soleil = un disque plein + ses rayons en path ; une goutte = un path en forme de goutte ; un satellite = un corps + deux panneaux ; une personne = une tête + des épaules ; une maison = murs, toit, porte, fenêtre ; un moteur, une cellule, un cœur, un nuage, une plante…), avec des détails qui aident à comprendre (reflets, tuyaux, fils, niveaux, vagues), jamais de simples ronds ou rectangles vides ; des flèches ou des courbes pour ce qui circule ; chaque étape ajoute 3 à 10 éléments qui montrent exactement ce qu'elle dit ; nomme chaque pièce importante avec un "label" dont le trait pointe vers elle (px,py sur la pièce), placé dans un espace libre ; tout reste entre x 10 et 390, y 14 et 250 ; aucune pastille ne chevauche une autre pastille, un objet important ou une flèche, ni ne déborde de la toile (une pastille fait environ 6,5 unités par lettre + 16 de large et 20 de haut) ; laisse de l'air et garde une composition équilibrée, de gauche à droite ou de haut en bas, dans l'ordre du mécanisme.
 Autres contraintes : 3 à 5 étapes dans l'ordre du mécanisme, et les "step" vont de 0 au nombre d'étapes moins 1 ; 3 à 5 états du curseur du plus faible au plus fort ; exactement 3 choix, varie la position de la bonne réponse.`;
 
 const txt = (v: unknown, max: number) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, max);
@@ -53,12 +54,18 @@ function propre(d: any) {
   if (!d || typeof d !== "object") return null;
   const etapes = (Array.isArray(d.etapes) ? d.etapes : []).slice(0, 6).map((e: any) => ({ titre: txt(e?.titre, 60), texte: txt(e?.texte, 320) })).filter((e: any) => e.texte);
   const n = etapes.length;
-  const scene = (Array.isArray(d.scene) ? d.scene : []).slice(0, 40).map((e: any) => {
-    const t = ["circle","rect","ellipse","poly","line","arrow","text"].includes(e?.t) ? e.t : null;
+  const scene = (Array.isArray(d.scene) ? d.scene : []).slice(0, 60).map((e: any) => {
+    const t = ["path","circle","rect","ellipse","poly","line","arrow","curve","label","text"].includes(e?.t) ? e.t : null;
     if (!t) return null;
     const o: any = { t, c: COULEURS.includes(e.c) ? e.c : "ink", step: Math.min(Math.max(0, n - 1), nb(e.step, 0, 9, 0)) };
-    for (const k of ["x","y","x1","y1","x2","y2"]) if (k in e) o[k] = nb(e[k], 0, k.startsWith("x") ? 400 : 260, 0);
-    for (const k of ["r","w","h","rx","ry"]) if (k in e) o[k] = nb(e[k], 1, 400, 10);
+    for (const k of ["x","y","x1","y1","x2","y2","cx","cy","px","py"]) if (k in e) o[k] = nb(e[k], 0, k.startsWith("x") || k === "cx" || k === "px" ? 400 : 260, 0);
+    for (const k of ["r","w","h","rx","ry"]) if (k in e) o[k] = nb(e[k], k === "rx" && t === "rect" ? 0 : 1, 400, 10);
+    if (["plein","clair","aucun"].includes(e.fill)) o.fill = e.fill;
+    if ("sw" in e) o.sw = nb(e.sw, 1, 8, 3);
+    if (e.dash === true) o.dash = true;
+    if (t === "curve" && e.arrow === false) o.arrow = false;
+    if (t === "path") { const dd = txt(e.d, 900); if (!/^[MmLlHhVvCcSsQqTtAaZz0-9., -]+$/.test(dd)) return null; o.d = dd; }
+    if (t === "label") { o.s = txt(e.s, 40); if (!o.s) return null; }
     if (t === "poly") o.pts = (Array.isArray(e.pts) ? e.pts : []).slice(0, 40).filter(Array.isArray).map((p: any) => [nb(p[0], 0, 400, 0), nb(p[1], 0, 260, 0)]);
     if (t === "text") { o.s = txt(e.s, 40); if (e.size) o.size = nb(e.size, 10, 20, 13); if (!o.s) return null; }
     return o;

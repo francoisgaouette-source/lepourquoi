@@ -218,3 +218,11 @@ main .wrap{max-width:1180px}
 .essai-fin .note{margin:8px 2px 0}
 .essai-compte .more{margin-top:6px}
 .lien{border:0;background:none;padding:0;color:var(--sun);text-decoration:underline;font-weight:700;cursor:pointer}
+
+/* ---- Dessins riches : étiquettes en pastille, reliées par un trait à la pièce qu'elles nomment ---- */
+#scene .etiquette .pastille,.vign .etiquette .pastille{fill:var(--card)}
+#scene .etiquette text,.vign .etiquette text{font-family:"Nunito Sans",sans-serif;font-weight:800}
+#scene .etiquette.cle .pastille{stroke:#D9662F;stroke-opacity:1;stroke-width:1.6}
+#scene .etiquette.cle text{fill:#c2551c}
+#scene .etiquette.vise .pastille{stroke-width:2.6}
+.stage svg path.el,.stage svg circle.el,.stage svg rect.el,.stage svg ellipse.el,.stage svg polygon.el{transition:opacity .45s ease}

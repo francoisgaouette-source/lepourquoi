@@ -133,22 +133,49 @@ function predire(d) {
 }
 
 /* ---------- Dessin ---------- */
+// Le dessin : un schéma de carnet de labo, sur une toile de 400 × 260.
+// Types simples (circle, ellipse, rect, poly, line, arrow, text) et types riches : path (forme libre en SVG),
+// curve (flèche courbe), label (étiquette dans une pastille, reliée par un trait à la pièce qu'elle nomme).
+// Options : fill "plein" | "clair" (défaut) | "aucun"; sw = épaisseur du trait (1 à 8); dash = trait pointillé.
+const melange = (hex, vers, t) => { const n = parseInt(hex.slice(1), 16), v = vers === 'blanc' ? 255 : 0;
+  const r = Math.round(((n >> 16) & 255) * (1 - t) + v * t), g = Math.round(((n >> 8) & 255) * (1 - t) + v * t), bl = Math.round((n & 255) * (1 - t) + v * t);
+  return '#' + ((1 << 24) + (r << 16) + (g << 8) + bl).toString(16).slice(1); };
+const FONCE = Object.fromEntries(Object.entries(COL).filter(([k]) => k !== 'ink').map(([k, v]) => [k, melange(v, 'noir', .22)]));
+const CHEMIN = /^[MmLlHhVvCcSsQqTtAaZz0-9.,\s-]{1,900}$/;
 function drawScene(scene) {
-  return (Array.isArray(scene) ? scene : []).slice(0, 40).map(e => {
-    const c = COL[e.c] || COL.ink, s = num(e.step,0,9,0), cls = `class="el" data-s="${s}"`;
+  return (Array.isArray(scene) ? scene : []).slice(0, 60).map(e => {
+    const k = e.c in COL ? e.c : 'ink', ink = k === 'ink', s = num(e.step,0,9,0), cls = `class="el" data-s="${s}"`;
+    const c = COL[k], trait = ink ? 'currentColor' : FONCE[k];
+    const mode = ['plein','clair','aucun'].includes(e.fill) ? e.fill : 'clair';
+    const remplir = mode === 'aucun' ? 'fill="none"' : ink ? `fill="currentColor" fill-opacity="${mode === 'plein' ? .9 : .12}"` : `fill="url(#g-${k})" fill-opacity="${mode === 'plein' ? 1 : .42}"`;
+    const ombre = mode === 'aucun' ? '' : ' filter="url(#ombre)"';
+    const ep = num(e.sw, 1, 8, 0), tiret = e.dash ? ' stroke-dasharray="6 5"' : '';
+    const forme = (ep0) => `${remplir} stroke="${trait}" stroke-width="${ep || ep0}" stroke-linejoin="round" stroke-linecap="round"${tiret}${ombre}`;
+    const fleche = `marker-end="url(#ah-${k})"`;
     switch (e.t) {
-      case 'circle': return `<circle ${cls} cx="${num(e.x,0,400,200)}" cy="${num(e.y,0,260,130)}" r="${num(e.r,1,200,10)}" fill="${c}" fill-opacity="${e.c==='ink'?1:.28}" stroke="${c}" stroke-width="2.5"/>`;
-      case 'ellipse': return `<ellipse ${cls} cx="${num(e.x,0,400,200)}" cy="${num(e.y,0,260,130)}" rx="${num(e.rx,1,200,20)}" ry="${num(e.ry,1,200,10)}" fill="${c}" fill-opacity=".28" stroke="${c}" stroke-width="2.5"/>`;
-      case 'rect': return `<rect ${cls} x="${num(e.x,0,400,0)}" y="${num(e.y,0,260,0)}" width="${num(e.w,1,400,20)}" height="${num(e.h,1,260,20)}" rx="5" fill="${c}" fill-opacity="${e.c==='ink'?.85:.28}" stroke="${c}" stroke-width="2.5"/>`;
-      case 'poly': { const p = (Array.isArray(e.pts)?e.pts:[]).slice(0,40).map(q => Array.isArray(q) ? `${num(q[0],0,400,0)},${num(q[1],0,260,0)}` : '').filter(Boolean).join(' ');
-        return p ? `<polygon ${cls} points="${p}" fill="${c}" fill-opacity=".28" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>` : ''; }
-      case 'line': case 'arrow': return `<line ${cls} x1="${num(e.x1,0,400,0)}" y1="${num(e.y1,0,260,0)}" x2="${num(e.x2,0,400,0)}" y2="${num(e.y2,0,260,0)}" stroke="${c}" stroke-width="3.5" stroke-linecap="round"${e.t==='arrow'?` marker-end="url(#ah-${e.c in COL?e.c:'ink'})"`:''}/>`;
-      case 'text': return `<text class="el lab" data-s="${s}" x="${num(e.x,0,400,200)}" y="${num(e.y,0,260,130)}" text-anchor="middle" font-size="${num(e.size,10,20,13)}" fill="${e.c && e.c!=='ink' ? c : 'currentColor'}">${esc(String(e.s||'').slice(0,40))}</text>`;
+      case 'circle': return `<circle ${cls} cx="${num(e.x,0,400,200)}" cy="${num(e.y,0,260,130)}" r="${num(e.r,1,200,10)}" ${forme(2.2)}/>`;
+      case 'ellipse': return `<ellipse ${cls} cx="${num(e.x,0,400,200)}" cy="${num(e.y,0,260,130)}" rx="${num(e.rx,1,200,20)}" ry="${num(e.ry,1,200,10)}" ${forme(2.2)}/>`;
+      case 'rect': return `<rect ${cls} x="${num(e.x,0,400,0)}" y="${num(e.y,0,260,0)}" width="${num(e.w,1,400,20)}" height="${num(e.h,1,260,20)}" rx="${num(e.rx,0,60,6)}" ${forme(2.2)}/>`;
+      case 'poly': { const p = (Array.isArray(e.pts)?e.pts:[]).slice(0,60).map(q => Array.isArray(q) ? `${num(q[0],0,400,0)},${num(q[1],0,260,0)}` : '').filter(Boolean).join(' ');
+        return p ? `<polygon ${cls} points="${p}" ${forme(2.2)}/>` : ''; }
+      case 'path': { const d = String(e.d || '').trim();
+        return CHEMIN.test(d) ? `<path ${cls} d="${d}" ${forme(2.2)}/>` : ''; }
+      case 'line': case 'arrow': return `<line ${cls} x1="${num(e.x1,0,400,0)}" y1="${num(e.y1,0,260,0)}" x2="${num(e.x2,0,400,0)}" y2="${num(e.y2,0,260,0)}" stroke="${ink ? 'currentColor' : c}" stroke-width="${ep || 3}" stroke-linecap="round"${tiret}${e.t==='arrow' ? ' ' + fleche : ''}/>`;
+      case 'curve': return `<path ${cls} d="M${num(e.x1,0,400,0)} ${num(e.y1,0,260,0)} Q${num(e.cx,0,400,200)} ${num(e.cy,0,260,130)} ${num(e.x2,0,400,0)} ${num(e.y2,0,260,0)}" fill="none" stroke="${ink ? 'currentColor' : c}" stroke-width="${ep || 3}" stroke-linecap="round"${tiret}${e.arrow === false ? '' : ' ' + fleche}/>`;
+      case 'text': return `<text class="el lab" data-s="${s}" x="${num(e.x,0,400,200)}" y="${num(e.y,0,260,130)}" text-anchor="middle" font-size="${num(e.size,10,20,13)}" fill="${ink ? 'currentColor' : trait}">${esc(String(e.s||'').slice(0,40))}</text>`;
+      case 'label': { const t = String(e.s || '').slice(0, 40); if (!t) return '';
+        const x = num(e.x,0,400,200), y = num(e.y,0,260,130), w = t.length * 6.4 + 16;
+        const rappel = ('px' in e && 'py' in e) ? `<line x1="${num(e.px,0,400,0)}" y1="${num(e.py,0,260,0)}" x2="${x}" y2="${y}" stroke="${ink ? 'currentColor' : trait}" stroke-width="1.3" stroke-opacity=".75"/><circle cx="${num(e.px,0,400,0)}" cy="${num(e.py,0,260,0)}" r="2.6" fill="${ink ? 'currentColor' : trait}"/>` : '';
+        const vise = ('px' in e && 'py' in e) ? ` data-px="${num(e.px,0,400,0)}" data-py="${num(e.py,0,260,0)}"` : '';
+        return `<g class="el etiquette" data-s="${s}" data-x="${x}" data-y="${y}"${vise}>${rappel}<rect x="${(x - w/2).toFixed(1)}" y="${y - 10}" width="${w.toFixed(1)}" height="20" rx="10" class="pastille" stroke="${ink ? 'currentColor' : trait}" stroke-opacity=".35"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11.5" fill="${ink ? 'currentColor' : trait}">${esc(t)}</text></g>`; }
       default: return '';
     }
   }).join('');
 }
-const markers = () => Object.keys(COL).map(k => `<marker id="ah-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${COL[k]}"/></marker>`).join('');
+// Les définitions communes du dessin : pointes de flèche, dégradés (un peu plus clairs en haut) et ombre douce.
+const markers = () => Object.keys(COL).map(k => `<marker id="ah-${k}" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1,1.5 L11,6 L1,10.5 Q3.5,6 1,1.5z" fill="${k === 'ink' ? 'currentColor' : COL[k]}"/></marker>`).join('')
+  + Object.keys(FONCE).map(k => `<linearGradient id="g-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${melange(COL[k], 'blanc', .35)}"/><stop offset="1" stop-color="${COL[k]}"/></linearGradient>`).join('')
+  + `<filter id="ombre" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.6" flood-color="#0a1a3a" flood-opacity=".18"/></filter>`;
 
 /* ---------- Fiche ---------- */
 function show(d) {
@@ -284,10 +311,10 @@ function paintStep() {
     if (e === step || (dernier && e > step)) neufs.push(el);
   });
   // « À regarder » : les pièces que cette étape nomme sur le dessin (une étiquette sur deux lignes compte pour une)
-  $('scene').querySelectorAll('text.el').forEach(el => { el.classList.remove('cle'); delete el.dataset.k; });
+  $('scene').querySelectorAll('text.el, .etiquette').forEach(el => { el.classList.remove('cle'); delete el.dataset.k; });
   const pieces = [];
-  neufs.filter(el => el.tagName === 'text' && el.textContent.trim()).forEach(el => {
-    const x = +el.getAttribute('x'), y = +el.getAttribute('y');
+  neufs.filter(estNom).forEach(el => {
+    const x = +(el.dataset.x ?? el.getAttribute('x')), y = +(el.dataset.y ?? el.getAttribute('y'));
     const p = pieces.find(p => Math.abs(p.x - x) < 4 && Math.abs(p.y - y) <= 22);
     if (p) { p.textes.push(el); p.y = y; } else pieces.push({x, y, textes: [el]});
   });
@@ -299,6 +326,8 @@ function paintStep() {
   $('next').textContent = step < n-1 ? `Suivant : ${cur.etapes[step+1].titre || 'étape ' + (step+2)} →` : 'Et si… ? →';
 }
 
+// Un nom sur le dessin : une étiquette simple (text) ou une étiquette dans sa pastille (label)
+const estNom = el => (el.tagName === 'text' || el.classList.contains('etiquette')) && !!el.textContent.trim();
 /* ---------- Annotations à la main (crayon orange) ---------- */
 function boite(els) {
   let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
@@ -332,14 +361,15 @@ function etiquette(texte, x, y) {
 function annoter(els, pieces, titre) {
   const g = $('notes'); if (!g) return;
   const centre = b => [(b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2];
-  const formes = els.filter(el => el.tagName !== 'text').map(el => ({el, b: boite([el])})).filter(f => f.b);
-  const visibles = [...$('scene').querySelectorAll('.el:not(.hide)')].filter(el => el.tagName !== 'text').map(el => ({el, b: boite([el])})).filter(f => f.b);
+  const formes = els.filter(el => !estNom(el)).map(el => ({el, b: boite([el])})).filter(f => f.b);
+  const visibles = [...$('scene').querySelectorAll('.el:not(.hide)')].filter(el => !estNom(el)).map(el => ({el, b: boite([el])})).filter(f => f.b);
   let html = '';
   if (pieces.length) {
     const prises = new Set();
     pieces.forEach((p, k) => {
       const bl = boite(p.textes); if (!bl) return;
-      const [lx, ly] = centre(bl);
+      const ptr = p.textes.find(el => el.dataset.px !== undefined);
+      const [lx, ly] = ptr ? [+ptr.dataset.px, +ptr.dataset.py] : centre(bl);
       const proche = liste => liste.filter(f => !prises.has(f.el)).map(f => {
         const dx = Math.max(f.b.x1 - lx, 0, lx - f.b.x2), dy = Math.max(f.b.y1 - ly, 0, ly - f.b.y2);
         return {f, d: Math.hypot(dx, dy)};
@@ -365,7 +395,7 @@ function annoter(els, pieces, titre) {
 // Survoler une pièce dans « À regarder » fait ressortir son ovale et son nom sur le dessin.
 function viser(k) {
   $('notes').querySelectorAll('.trait').forEach(t => t.classList.toggle('vise', +t.dataset.k === k));
-  $('scene').querySelectorAll('text.el').forEach(t => t.classList.toggle('vise', k >= 0 && t.dataset.k === String(k)));
+  $('scene').querySelectorAll('text.el, .etiquette').forEach(t => t.classList.toggle('vise', k >= 0 && t.dataset.k === String(k)));
 }
 document.addEventListener('keydown', e => {
   if (!cur || !$('dots') || e.altKey || e.ctrlKey || e.metaKey) return;
