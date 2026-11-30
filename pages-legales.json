@@ -2,7 +2,7 @@
   "nom": "Le Pourquoi",
   "deNom": "du Pourquoi",
   "leNom": "Le Pourquoi",
-  "courriel": "bonjour@lepourquoi.ai",
+  "courriel": "bonjour@letabli.ai",
   "app": "https://app.lepourquoi.ai/",
   "accueil": "/",
   "symbole": "symbole.svg",
@@ -29,7 +29,7 @@
     "Répondre à vos demandes."
   ],
   "fournisseurs": "Supabase (base de données et fonction serveur, au Canada), le compte L’Établi (connexion), Anthropic (préparation des fiches) et Cloudflare (site et app)",
-  "conservation": "Les fiches ne sont liées à personne et restent disponibles pour tous. [Durée de conservation des empreintes anonymes de la limite quotidienne.] Vous pouvez effacer votre historique en effaçant les données du site dans votre navigateur, et demander la suppression de votre compte en écrivant à bonjour@lepourquoi.ai.",
+  "conservation": "Les fiches ne sont liées à personne et restent disponibles pour tous. [Durée de conservation des empreintes anonymes de la limite quotidienne.] Vous pouvez effacer votre historique en effaçant les données du site dans votre navigateur, et demander la suppression de votre compte en écrivant à bonjour@letabli.ai.",
   "service": "Le Pourquoi est une application web gratuite : Emma explique une notion en une minute, avec une phrase claire, un dessin qui se construit étape par étape, un curseur « Et si… ? » et une question pour vérifier.",
   "formules": [
     "Gratuit : toutes les fonctions, avec une limite raisonnable de nouvelles fiches par jour et par appareil. Une notion déjà demandée par quelqu’un ne compte pas dans la limite."

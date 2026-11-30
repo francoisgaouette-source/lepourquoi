@@ -5,7 +5,7 @@ import os, datetime
 ICI = os.path.dirname(os.path.abspath(__file__))
 SORTIE = os.path.join(ICI, '..', 'web', 'site')
 APP = 'https://app.lepourquoi.ai'
-COURRIEL = 'bonjour@lepourquoi.ai'
+COURRIEL = 'bonjour@letabli.ai'
 
 # Le portrait officiel d'Emma (le même dans toutes les apps de L’Établi).
 EMMA_URL = 'https://compte.letabli.ai/personnages/emma.webp'
