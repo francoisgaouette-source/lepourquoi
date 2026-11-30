@@ -492,6 +492,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   ESSAI = !!etat.essai && !DEMO;
   document.body.classList.toggle('connecte', !ESSAI);
   $('compte-texte').textContent = ESSAI ? 'Se connecter' : 'Mon compte';
+  document.querySelector('.mon-compte').setAttribute('aria-label', ESSAI ? 'Se connecter' : 'Mon compte'); document.querySelector('.mon-compte').title = ESSAI ? 'Se connecter' : 'Mon compte';
   route();
   renderHist();
   if (ESSAI) {

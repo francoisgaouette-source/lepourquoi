@@ -329,3 +329,20 @@ body[data-vue=essai] .v-decouvrir .titre-vue,body[data-vue=essai] .action-bas{di
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 /* Première visite, ordinateur et iPad : Emma à gauche, la promesse et le bouton à droite */
 @media (min-width:700px){.v-essai{grid-template-columns:minmax(180px,280px) minmax(0,1fr)}.essai-guide{order:-1}}
+
+/* Les deux icônes « Une idée? » (ampoule) et « Questions et pépins » (point d'interrogation) : image seule, cible de 44 px */
+.aide-entete,.ml-aide{display:flex;align-items:center;gap:2px}
+.icone-aide{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;color:inherit;background:none;opacity:.9}
+.icone-aide:hover{background:rgb(250 243 230/.12);opacity:1}
+.icone-aide:focus-visible{outline:3px solid #D9662F;outline-offset:1px}
+@media (min-width:1100px){
+  .menu-lateral .ml-aide{margin-top:auto;padding:0 4px 4px}
+  .menu-lateral .ml-aide + button[data-nav="compte"]{margin-top:0}
+}
+.menu-lateral a.icone-aide{display:inline-grid;place-items:center;padding:0;width:44px;min-height:44px;height:44px;border-radius:50%;gap:0}
+.icone-aide svg{width:22px;height:22px;flex:none}
+/* En-tête étroit (téléphone et iPad portrait) : le nom de l'app ne se coupe pas; « Mon compte » garde seulement son icône */
+.logo-nom{white-space:nowrap}
+@media (max-width:899px){body.connecte .mon-compte span{display:none}body.connecte .mon-compte{padding:0 12px}}
+.entete .logo,.aide-entete{flex:none}
+@media (max-width:439px){.mon-compte span{display:none}.mon-compte{padding:0 12px}.entete{gap:8px}}
