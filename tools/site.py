@@ -60,6 +60,7 @@ def page(chemin, titre, description, corps, haut=''):
   <nav class="liens-pied" aria-label="Pied de page"><a href="/confidentialite">Confidentialité</a><a href="/conditions">Conditions</a><a href="mailto:{COURRIEL}">Nous écrire</a><a href="https://letabli.ai/#apps">Les autres apps de L’Établi</a></nav>
   <p class="copy">© 2026 L’Établi. Fait au Québec.</p>
 </div></footer>
+<script src="/ecran-accueil.js?v=1" defer data-nom="Le Pourquoi" data-app="https://app.lepourquoi.ai/" data-tu="1" data-marque="#01173A" data-icone="/favicon.png"></script>
 </body>
 </html>
 '''
