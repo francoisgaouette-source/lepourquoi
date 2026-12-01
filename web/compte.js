@@ -19,5 +19,16 @@ window.LP_COMPTE = (async () => {
     connecte: !!dep.session, prenom: dep.session ? dep.session.nom : "",
     surDeconnexion: () => { HoldingAI.deconnexion(); location.reload(); },
   };
+  // « Se connecter » sur le site (app.lepourquoi.ai/?connexion=1) : sans compte, droit à la connexion, sans l'essai
+  // (sur téléphone, d'abord l'écran d'accueil).
+  const q = new URLSearchParams(location.search);
+  if (q.has("connexion")) {
+    q.delete("connexion");
+    history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
+    if (!dep.session && (!window.Installer || Installer.demander(Object.assign({}, window.LP_REGLAGES_INSTALLER, {
+      raison: "Pour te connecter, mets d'abord Le Pourquoi sur ton écran d'accueil; tu retrouveras ton compte en l'ouvrant." })))) {
+      try { await HoldingAI.connecter(); return { session: null, bloque: true }; } catch (e) { /* l'essai reste affiché */ }
+    }
+  }
   return { session: dep.session, essai: !dep.session, bloque: false };
 })();

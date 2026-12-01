@@ -3,7 +3,7 @@
   "deNom": "du Pourquoi",
   "leNom": "Le Pourquoi",
   "courriel": "bonjour@letabli.ai",
-  "app": "https://app.lepourquoi.ai/",
+  "app": "https://app.lepourquoi.ai/?connexion=1",
   "accueil": "/",
   "symbole": "symbole.svg",
   "favicon": "favicon.png",

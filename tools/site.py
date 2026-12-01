@@ -15,7 +15,7 @@ SYMBOLE_SVG = '''<svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="tr
 SYMBOLE = f'<span class="symb">{SYMBOLE_SVG}</span>'
 # Le petit établi de la signature commune.
 ETABLI = '''<svg width="12" height="12" viewBox="0 0 64 64" aria-hidden="true"><rect x="40" y="10" width="14" height="10" rx="2" fill="#B8954A"/><rect x="45" y="20" width="4" height="4" fill="#B8954A"/><rect x="4" y="24" width="56" height="9" rx="2.5" fill="currentColor"/><rect x="10" y="33" width="6" height="25" rx="1.5" fill="currentColor"/><rect x="48" y="33" width="6" height="25" rx="1.5" fill="currentColor"/><rect x="16" y="45" width="32" height="4" fill="currentColor"/><rect x="2" y="27" width="5" height="12" rx="1.5" fill="#B8954A"/></svg>'''
-ACTION = 'Commencer'  # app gratuite : le même libellé partout sur le site
+ACTION = 'Commencer gratuitement'  # app gratuite : le même libellé partout sur le site (règle des deux boutons, 1er décembre 2026)
 
 # Le menu commun des sites de L’Établi : toujours ces quatre liens, dans cet ordre.
 MENU = [('#comment', 'Comment ça marche'), ('#personnage', 'Emma'), ('#prix', 'Prix'), ('#questions', 'Questions')]
@@ -47,7 +47,7 @@ def page(chemin, titre, description, corps, haut=''):
   <nav class="liens" aria-label="Sections">{liens}</nav>
   <div class="droite">
     <details class="menu"><summary>Menu</summary><nav aria-label="Sections" onclick="this.parentNode.open = false">{liens}</nav></details>
-    <a class="connexion" href="{APP}">Se connecter</a>
+    <a class="connexion" href="{APP}/?connexion=1">Se connecter</a>
     <a class="btn marque petit" href="{APP}">{ACTION}</a>
   </div>
 </div></header>
@@ -133,7 +133,7 @@ HAUT = f'''<header id="accueil" class="hero"><div class="wrap">
   <div>
     <h1>C’est quoi, et comment ça marche&nbsp;?</h1>
     <p class="lead">Tape une chose qui t'intrigue. Emma te l'explique en une minute, avec un dessin qui se construit sous tes yeux, et elle te le lit à voix haute.</p>
-    <div class="actions"><a class="cta" href="{APP}">Poser une question</a><a class="btn fantome" href="#comment">Comment ça marche</a></div>
+    <div class="actions"><a class="cta" href="{APP}">{ACTION}</a><a class="btn fantome" href="#comment">Comment ça marche</a></div>
     <p class="rassure">Gratuit · Avec ton compte · Sur téléphone, ajoute Le Pourquoi à ton écran d'accueil; sur ordinateur, il s'ouvre dans le navigateur.</p>
   </div>
   <div class="ecran" role="img" aria-label="Aperçu de l'app : la fiche de l'arc-en-ciel, étape par étape, et Emma, ta guide">
