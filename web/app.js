@@ -1,6 +1,8 @@
 // Le Pourquoi : une notion expliquée en une minute, avec un dessin qui se construit étape par étape.
 (() => {
 const C = window.TT_CONFIG || {};
+// La petite fenêtre commune « Une idée? » et « Questions et pépins » (aide.js) : on écrit, on envoie, on reste dans l'app
+if (window.Aide) Aide.regler({ app: 'Le Pourquoi', source: 'app.lepourquoi.ai', marque: '#0A3179', tu: true });
 const DEMO = !C.supabaseUrl;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -467,7 +469,7 @@ window.addEventListener('hashchange', () => { if (VUES[location.hash] || locatio
 document.addEventListener('click', e => {
   if (e.target.closest('[data-essayer]')) { e.preventDefault(); const p = $('predire') || $('card'); p.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 }, true);
-document.querySelector('.mon-compte').addEventListener('click', e => { if (ESSAI) { e.preventDefault(); e.stopImmediatePropagation(); commencer(); } }, true);
+document.querySelector('.rond').addEventListener('click', e => { if (ESSAI) { e.preventDefault(); e.stopImmediatePropagation(); commencer(); } }, true);
 
 /* ---------- Mise à jour automatique ---------- */
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
@@ -491,8 +493,10 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   if (etat.bloque) return; // écran d'accueil (téléphone) ou passage par la page du compte
   ESSAI = !!etat.essai && !DEMO;
   document.body.classList.toggle('connecte', !ESSAI);
-  $('compte-texte').textContent = ESSAI ? 'Se connecter' : 'Mon compte';
-  document.querySelector('.mon-compte').setAttribute('aria-label', ESSAI ? 'Se connecter' : 'Mon compte'); document.querySelector('.mon-compte').title = ESSAI ? 'Se connecter' : 'Mon compte';
+  // Le rond du compte : les initiales de la personne connectée (sinon une petite silhouette)
+  const ini = ((etat.session && etat.session.nom) || '').split(/[\s-]+/).filter(Boolean).map(m => m[0]).join('').slice(0, 2).toUpperCase();
+  document.querySelectorAll('[data-initiales]').forEach(el => { el.textContent = ini; });
+  const rond = document.querySelector('.rond'); rond.setAttribute('aria-label', ESSAI ? 'Se connecter' : 'Votre compte'); rond.title = ESSAI ? 'Se connecter' : 'Votre compte';
   route();
   renderHist();
   if (ESSAI) {

@@ -350,3 +350,24 @@ body[data-vue=essai] .v-decouvrir .titre-vue,body[data-vue=essai] .action-bas{di
 /* Le logo de l’app à côté du nom (décision de Francois, 1er décembre 2026) */
 .logo-app{width:36px;height:36px;border-radius:9px;flex:none}
 .menu-lateral .ml-marque .logo-app{width:40px;height:40px;border-radius:10px}
+
+/* ================================================================ La barre du haut commune (pilote du Coup de main)
+   Toujours visible, même sur ordinateur : le logo de l'app et sa promesse à gauche, 💡 ? et le rond des initiales à droite. */
+.entete .symb{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:9px;background:#FAF3E6}
+.entete .logo-nom i{font-style:italic}
+.aide{display:flex;gap:2px;flex:none}
+.ico-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#FAF3E6;opacity:.9;border:0;background:none;padding:0;cursor:pointer}
+.ico-btn:hover{opacity:1;background:rgb(250 243 230/.12)}
+.ico-btn:focus-visible,.rond:focus-visible{outline:3px solid #D9662F;outline-offset:1px}
+.rond{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid rgb(250 243 230/.55);background:rgb(250 243 230/.12);color:#FAF3E6;font:700 15px "Nunito Sans",system-ui,sans-serif;cursor:pointer;padding:0}
+.rond:hover{background:rgb(250 243 230/.22)}
+.rond .initiales:empty{display:none}
+.rond .initiales:not(:empty)+svg{display:none}
+@media (max-width:699px){body.connecte .onglets-bas{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1100px){
+  body.connecte .entete{display:flex}
+  body.connecte .cadre{min-height:calc(100vh - 64px)}
+  body.connecte .menu-lateral{top:64px;height:calc(100vh - 64px)}
+  body.connecte .detail{top:64px;height:calc(100vh - 64px)}
+}
+@media (max-width:420px){.entete{gap:8px}.aide{gap:0}.entete .logo-nom b{font-size:17px}.entete .logo-nom i{font-size:11px;max-width:150px;overflow:hidden;text-overflow:ellipsis}}
