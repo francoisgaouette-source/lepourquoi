@@ -371,3 +371,4 @@ body[data-vue=essai] .v-decouvrir .titre-vue,body[data-vue=essai] .action-bas{di
   body.connecte .detail{top:64px;height:calc(100vh - 64px)}
 }
 @media (max-width:420px){.entete{gap:8px}.aide{gap:0}.entete .logo-nom b{font-size:17px}.entete .logo-nom i{font-size:11px;max-width:150px;overflow:hidden;text-overflow:ellipsis}}
+.rond{text-decoration:none}
