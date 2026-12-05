@@ -495,9 +495,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   if (etat.bloque) return; // écran d'accueil (téléphone) ou passage par la page du compte
   ESSAI = !!etat.essai && !DEMO;
   document.body.classList.toggle('connecte', !ESSAI);
-  // Le rond du compte : les initiales de la personne connectée (sinon une petite silhouette)
-  const ini = ((etat.session && etat.session.nom) || '').split(/[\s-]+/).filter(Boolean).map(m => m[0]).join('').slice(0, 2).toUpperCase();
-  document.querySelectorAll('[data-initiales]').forEach(el => { el.textContent = ini; });
+  // Le rond du compte montre le symbole de L'Établi (décision de Francois, 5 décembre 2026)
   const rond = document.querySelector('.rond'); rond.setAttribute('aria-label', ESSAI ? 'Se connecter' : 'Votre compte'); rond.title = ESSAI ? 'Se connecter' : 'Votre compte';
   route();
   renderHist();

@@ -354,7 +354,7 @@ body[data-vue=essai] .v-decouvrir .titre-vue,body[data-vue=essai] .action-bas{di
 .menu-lateral .ml-marque .logo-app{width:40px;height:40px;border-radius:10px}
 
 /* ================================================================ La barre du haut commune (pilote du Coup de main)
-   Toujours visible, même sur ordinateur : le logo de l'app et sa promesse à gauche, 💡 ? et le rond des initiales à droite. */
+   Toujours visible, même sur ordinateur : le logo de l'app et sa promesse à gauche, 💡 ? et le rond du compte (symbole de L'Établi) à droite. */
 .entete .symb{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:9px;background:#FAF3E6}
 .entete .logo-nom i{font-style:italic}
 .aide{display:flex;gap:2px;flex:none}
@@ -374,3 +374,4 @@ body[data-vue=essai] .v-decouvrir .titre-vue,body[data-vue=essai] .action-bas{di
 }
 @media (max-width:420px){.entete{gap:8px}.aide{gap:0}.entete .logo-nom b{font-size:17px}.entete .logo-nom i{font-size:11px;max-width:150px;overflow:hidden;text-overflow:ellipsis}}
 .rond{text-decoration:none}
+
