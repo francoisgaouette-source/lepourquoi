@@ -359,10 +359,10 @@ body[data-vue=essai] .v-decouvrir .titre-vue,body[data-vue=essai] .action-bas{di
 .ico-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#FAF3E6;opacity:.9;border:0;background:none;padding:0;cursor:pointer}
 .ico-btn:hover{opacity:1;background:rgb(250 243 230/.12)}
 .ico-btn:focus-visible,.rond:focus-visible{outline:3px solid #D9662F;outline-offset:1px}
-.rond{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid rgb(250 243 230/.55);background:rgb(250 243 230/.12);color:#FAF3E6;font:700 15px "Nunito Sans",system-ui,sans-serif;cursor:pointer;padding:0}
-.rond:hover{background:rgb(250 243 230/.22)}
-.rond .initiales:empty{display:none}
-.rond .initiales:not(:empty)+svg{display:none}
+.rond{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid rgb(250 243 230/.55);background: #FAF3E6;color:#FAF3E6;font:700 15px "Nunito Sans",system-ui,sans-serif;cursor:pointer;padding:0}
+.rond:hover{background: #fff}
+
+.rond img{display:block;width:30px;height:30px}
 @media (max-width:699px){body.connecte .onglets-bas{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:1100px){
   body.connecte .entete{display:flex}
