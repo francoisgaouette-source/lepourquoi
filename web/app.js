@@ -454,12 +454,14 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- Navigation selon l'appareil : Découvrir, Carnet, Recherche (et Compte) ---------- */
-const VUES = { '#/carnet': 'carnet', '#/recherche': 'recherche' };
+const VUES = { '#/carnet': 'carnet', '#/recherche': 'recherche', '#/reglages': 'reglages' };
 function vueCourante() { return VUES[location.hash] || 'decouvrir'; }
 function route() {
   const vue = ESSAI ? 'essai' : vueCourante();
   document.body.dataset.vue = vue;
   document.querySelectorAll('[data-nav]').forEach(x => { const a = !ESSAI && x.dataset.nav === vue; x.classList.toggle('actif', a); if (a) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+  if (vue === 'reglages' && window.Reglages) Reglages.monter($('rg-communs'), { app: 'le-pourquoi', nom: 'Le Pourquoi', tu: true,
+    base: { url: TT_CONFIG.supabaseUrl, cle: TT_CONFIG.supabaseAnonKey }, surDeconnexion: () => location.replace('/') });
   if (vue === 'recherche' && matchMedia('(hover: hover)').matches) setTimeout(() => $('q').focus({ preventScroll: true }), 50);
 }
 // Une fiche s'affiche toujours dans Découvrir

@@ -22,7 +22,7 @@
      (iPad paysage), espace de travail, carnet à droite (ordinateur), barre d'onglets en bas (téléphone). -->
 <header class="entete">
   <a class="logo" href="#/" aria-label="Le Pourquoi, accueil"><span class="symb"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><path d="M17 21a13 13 0 1 1 20 11c-4 3-5 5-5 9v3" fill="none" stroke="#0A3179" stroke-width="8" stroke-linecap="round"/><circle cx="32" cy="55" r="5" fill="#0A3179"/><path d="M50 32l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#D9662F"/></svg></span><span class="logo-nom"><b>Le Pourquoi</b><i>Comment ça marche? En une minute.</i></span></a>
-  <nav class="nav-entete" aria-label="Menu"><a data-nav="decouvrir" href="#/">Découvrir</a><a data-nav="carnet" href="#/carnet">Carnet</a><a data-nav="recherche" href="#/recherche">Recherche</a></nav>
+  <nav class="nav-entete" aria-label="Menu"><a data-nav="decouvrir" href="#/">Découvrir</a><a data-nav="carnet" href="#/carnet">Carnet</a><a data-nav="recherche" href="#/recherche">Recherche</a><a data-nav="reglages" href="#/reglages">Réglages</a></nav>
   <span class="aide"><button type="button" class="ico-btn" data-aide="idee" aria-label="Une idée?" title="Une idée?"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="ico-btn" data-aide="question" aria-label="Questions et pépins" title="Questions et pépins"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.2" fill="currentColor"/></svg></button></span>
   <a class="rond" href="https://compte.letabli.ai/compte?app=le-pourquoi" aria-label="Votre compte" title="Votre compte"><img src="/etabli-symbole.svg" alt="" width="30" height="30"></a>
 </header>
@@ -32,7 +32,8 @@
     <a data-nav="decouvrir" href="#/"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 8.5-2 5-5 2 2-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Découvrir</a>
     <a data-nav="carnet" href="#/carnet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Carnet</a>
     <a data-nav="recherche" href="#/recherche"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Recherche</a>
-  </nav>
+    <a data-nav="reglages" href="#/reglages"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Réglages</span></a>
+</nav>
   <aside class="liste-carnet" id="liste-carnet" aria-label="Carnet de découvertes"></aside>
 
   <main id="travail">
@@ -77,6 +78,12 @@
       <p class="vide" id="hist-vide">Ton carnet est vide pour l'instant. Chaque fiche que tu ouvres s'y range, sur cet appareil.</p>
       <div class="action-bas"><a class="btn-action" href="#/recherche">Poser une question</a></div>
     </section>
+    <!-- Réglages (compétence etabli-reglages, 6 décembre 2026) : le bloc commun de L’Établi (reglages.js).
+         Le Pourquoi n'a pas de réglage propre pour l'instant : pas de section « Réglages du Pourquoi ». -->
+    <section class="v-reglages" aria-labelledby="t-reglages">
+      <h1 class="titre-vue" id="t-reglages">Réglages</h1>
+      <div id="rg-communs"></div>
+    </section>
   </main>
 
   <aside class="detail" id="detail" aria-label="Carnet de découvertes"></aside>
@@ -86,6 +93,7 @@
   <a data-nav="decouvrir" href="#/"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 8.5-2 5-5 2 2-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Découvrir</span></a>
   <a data-nav="carnet" href="#/carnet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Carnet</span></a>
   <a data-nav="recherche" href="#/recherche"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Recherche</span></a>
+  <a data-nav="reglages" href="#/reglages"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Réglages</span></a>
 </nav>
 
 <div class="toast" id="toast" hidden><span>Nouvelle version du Pourquoi.</span><button type="button" id="upd">Mettre à jour</button></div>
@@ -96,6 +104,7 @@
 <script src="/aide.js"></script>
 <script src="/installer.js"></script>
 <script src="/compte.js"></script>
+<script src="/reglages.js"></script>
 <script src="/demo.js"></script>
 <script src="/app.js"></script>
 </body>

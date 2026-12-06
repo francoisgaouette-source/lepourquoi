@@ -247,7 +247,9 @@ main .wrap{max-width:1180px}
 .menu-lateral,.onglets-bas,.liste-carnet,.detail{display:none}
 #travail{container-type:inline-size;max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,32px) max(4vw,14px) 56px}
 #travail>section{display:none}
-body[data-vue=essai] #travail>.v-essai,body[data-vue=essai] #travail>.v-decouvrir,body[data-vue=decouvrir] #travail>.v-decouvrir,body[data-vue=carnet] #travail>.v-carnet,body[data-vue=recherche] #travail>.v-recherche{display:block}
+body[data-vue=essai] #travail>.v-essai,body[data-vue=essai] #travail>.v-decouvrir,body[data-vue=decouvrir] #travail>.v-decouvrir,body[data-vue=carnet] #travail>.v-carnet,body[data-vue=recherche] #travail>.v-recherche,body[data-vue=reglages] #travail>.v-reglages{display:block}
+body:not(.connecte) [data-nav=reglages]{display:none}
+.menu-lateral a[data-nav=reglages]{margin-top:auto}
 body[data-vue=essai] #travail>.v-essai{display:grid}
 body:not([data-vue]) #travail>.v-decouvrir{display:block}
 body[data-vue=essai] .v-decouvrir .titre-vue,body[data-vue=essai] .action-bas{display:none}
@@ -363,7 +365,7 @@ body[data-vue=essai] .v-decouvrir .titre-vue,body[data-vue=essai] .action-bas{di
 .rond:hover{background: #fff}
 
 .rond img{display:block;width:30px;height:30px}
-@media (max-width:699px){body.connecte .onglets-bas{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:699px){body.connecte .onglets-bas{grid-template-columns:repeat(4,1fr)}}
 @media (min-width:1100px){
   body.connecte .entete{display:flex}
   body.connecte .cadre{min-height:calc(100vh - 64px)}
