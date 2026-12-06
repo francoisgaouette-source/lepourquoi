@@ -1,7 +1,7 @@
 // Le Pourquoi : une notion expliquée en une minute, avec un dessin qui se construit étape par étape.
 (() => {
 const C = window.TT_CONFIG || {};
-// La petite fenêtre commune « Une idée? » et « Questions et pépins » (aide.js) : on écrit, on envoie, on reste dans l'app
+// La petite fenêtre commune « Une idée? » et « Questions et problèmes » (aide.js) : on écrit, on envoie, on reste dans l'app
 if (window.Aide) Aide.regler({ app: 'Le Pourquoi', source: 'app.lepourquoi.ai', marque: '#0A3179', tu: true, portrait: '/emma.webp' });
 const DEMO = !C.supabaseUrl;
 const $ = id => document.getElementById(id);

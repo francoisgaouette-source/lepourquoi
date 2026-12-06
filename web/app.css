@@ -332,7 +332,7 @@ body[data-vue=essai] .v-decouvrir .titre-vue,body[data-vue=essai] .action-bas{di
 /* Première visite, ordinateur et iPad : Emma à gauche, la promesse et le bouton à droite */
 @media (min-width:700px){.v-essai{grid-template-columns:minmax(180px,280px) minmax(0,1fr)}.essai-guide{order:-1}}
 
-/* Les deux icônes « Une idée? » (ampoule) et « Questions et pépins » (point d'interrogation) : image seule, cible de 44 px */
+/* Les deux icônes « Une idée? » (ampoule) et « Questions et problèmes » (point d'interrogation) : image seule, cible de 44 px */
 .aide-entete,.ml-aide{display:flex;align-items:center;gap:2px}
 .icone-aide{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;color:inherit;background:none;opacity:.9}
 .icone-aide:hover{background:rgb(250 243 230/.12);opacity:1}
