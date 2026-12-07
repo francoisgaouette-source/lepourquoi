@@ -2,7 +2,9 @@
 (() => {
 const C = window.TT_CONFIG || {};
 // La petite fenêtre commune « Une idée? » et « Questions et problèmes » (aide.js) : on écrit, on envoie, on reste dans l'app
-if (window.Aide) Aide.regler({ app: 'Le Pourquoi', slug: 'le-pourquoi', source: 'app.lepourquoi.ai', marque: '#0A3179', tu: true, portrait: '/emma.webp' });
+if (window.Aide) Aide.regler({ app: 'Le Pourquoi', slug: 'le-pourquoi', source: 'app.lepourquoi.ai', marque: '#0A3179', tu: true, portrait: '/emma.webp',
+  // « Continuer » sur téléphone : d'abord l'écran d'accueil (règle « Résultat d'abord »), avec les mêmes réglages que compte.js
+  installer: Object.assign({}, window.LP_REGLAGES_INSTALLER, { raison: "Pour nous écrire, mets d'abord Le Pourquoi sur ton écran d'accueil; tu te connecteras en l'ouvrant." }) });
 const DEMO = !C.supabaseUrl;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
