@@ -3,8 +3,6 @@
 const C = window.TT_CONFIG || {};
 // La petite fenêtre commune « Une idée? » et « Questions et problèmes » (aide.js) : on écrit, on envoie, on reste dans l'app
 if (window.Aide) Aide.regler({ app: 'Le Pourquoi', slug: 'le-pourquoi', source: 'app.lepourquoi.ai', marque: '#0A3179', tu: true, portrait: '/emma.webp',
-  // « Continuer » sur téléphone : d'abord l'écran d'accueil (règle « Résultat d'abord »), avec les mêmes réglages que compte.js
-  installer: Object.assign({}, window.LP_REGLAGES_INSTALLER, { raison: "Pour nous écrire, mets d'abord Le Pourquoi sur ton écran d'accueil; tu te connecteras en l'ouvrant." }),
   // Un exemple tiré du Pourquoi dans la case de la fenêtre (demande de Francois, 8 décembre 2026)
   exemples: { idee: "Ma fille me demande pourquoi le ciel est bleu, et je n'arrive jamais à lui expliquer simplement.", question: "Le dessin de ma fiche ne s'affiche pas en entier sur mon téléphone." } });
 const DEMO = !C.supabaseUrl;
@@ -26,6 +24,7 @@ let niveau = niv(ls.get('lp-niveau', 'simple'));
 let busy = false, cur = null, step = 0, timer = null, touched = false;
 // « Résultat d'abord » : sans compte, l'essai montre les fiches toutes prêtes (aucune nouvelle fiche n'est préparée).
 let ESSAI = false;
+let PRET = false; // vrai une fois le démarrage fini : la fiche du démarrage ne change pas l'onglet demandé (ex. #/reglages)
 const CHIPS_ESSAI = ['un arc-en-ciel','un frigo','le GPS'];
 
 
@@ -106,11 +105,9 @@ async function ask(q, level, kind) {
 }
 
 /* ---------- Essai sans compte ---------- */
-// Pour une question à soi : le compte (et, sur téléphone, d'abord l'écran d'accueil; l'iPhone ne partage pas la connexion de Safari).
+// Pour une question à soi : le compte, directement dans le navigateur (plus d'obligation d'écran d'accueil, 10 décembre 2026).
 function commencer() {
   taire();
-  if (window.Installer && !Installer.demander(Object.assign({}, window.LP_REGLAGES_INSTALLER, {
-    raison: "Pour poser tes propres questions, mets d'abord Le Pourquoi sur ton écran d'accueil; tu créeras ton compte en l'ouvrant." }))) return;
   HoldingAI.connecter();
 }
 function carteCompte(q) {
@@ -469,9 +466,9 @@ function route() {
   if (vue === 'recherche' && matchMedia('(hover: hover)').matches) setTimeout(() => $('q').focus({ preventScroll: true }), 50);
 }
 // Une fiche s'affiche toujours dans Découvrir
-function allerDecouvrir() { if (!ESSAI && vueCourante() !== 'decouvrir') { history.pushState(null, '', '#/'); route(); } }
+function allerDecouvrir() { if (PRET && !ESSAI && vueCourante() !== 'decouvrir') { history.pushState(null, '', '#/'); route(); } }
 window.addEventListener('hashchange', () => { if (VUES[location.hash] || location.hash === '#/' || location.hash === '') { route(); window.scrollTo(0, 0); } });
-// Première visite : « Essayer une question » mène à la prédiction; « Se connecter » passe par l'écran d'accueil sur téléphone
+// Première visite : « Essayer une question » mène à la prédiction; « Se connecter » lance la connexion
 document.addEventListener('click', e => {
   if (e.target.closest('[data-essayer]')) { e.preventDefault(); const p = $('predire') || $('card'); p.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 }, true);
@@ -496,7 +493,8 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 /* ---------- Démarrage ---------- */
 // On attend de savoir si la personne a un compte (compte.js). Sans compte : l'essai, avec les fiches toutes prêtes.
 (window.LP_COMPTE || Promise.resolve({ session: null, essai: false })).then(etat => {
-  if (etat.bloque) return; // écran d'accueil (téléphone) ou passage par la page du compte
+  try {
+  if (etat.bloque) return; // passage par la page du compte
   ESSAI = !!etat.essai && !DEMO;
   document.body.classList.toggle('connecte', !ESSAI);
   // Le rond du compte montre le symbole de L'Établi (décision de Francois, 5 décembre 2026)
@@ -514,5 +512,6 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const day = ls.get('tt-day', null);
   if (day && day.date === today() && day.d) show(day.d);
   else { showDefault(); ask('', 'normal', 'daily'); }
+  } finally { PRET = true; }
 });
 })();

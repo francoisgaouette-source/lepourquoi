@@ -108,7 +108,7 @@ EMMA_PAGE = f'''<section class="bande"><div class="wrap">
 
 QR = [
  ("C'est vraiment gratuit ?", "Oui. Le Pourquoi est gratuit; tu entres avec ton compte, le même pour toutes les apps de L’Établi. Pour garder l'app gratuite, il y a une limite raisonnable de nouvelles fiches par jour et par appareil ; les notions déjà demandées par d'autres ne comptent pas."),
- ("Dois-je créer un compte ?", "Pas pour essayer : ouvre l'app, fais ta prédiction et regarde le dessin d'Emma sur une fiche toute prête. Pour poser tes propres questions, oui : ton compte est gratuit et sert pour toutes les apps de L’Établi (sur téléphone, mets d'abord Le Pourquoi sur ton écran d'accueil). Tes fiches ne sont pas liées à ton compte, et ton historique reste sur ton appareil."),
+ ("Dois-je créer un compte ?", "Pas pour essayer : ouvre l'app, fais ta prédiction et regarde le dessin d'Emma sur une fiche toute prête. Pour poser tes propres questions, oui : ton compte est gratuit et sert pour toutes les apps de L’Établi. Tes fiches ne sont pas liées à ton compte, et ton historique reste sur ton appareil."),
  ("Comment faire parler Emma ?", "Sur une fiche, appuie sur le bouton « Écouter Emma ». Elle utilise la voix française installée sur ton téléphone ou ton ordinateur. Après la première fois, elle lit automatiquement les nouvelles fiches. Si tu n'entends rien, vérifie que le son de l'appareil est activé."),
  ("Quelle différence entre Simple, Poussé et Avancé ?", "Simple : des mots de tous les jours, aucun jargon. Poussé : plus de détails et le vrai vocabulaire expliqué. Avancé : les termes techniques, des chiffres et les nuances, pour un connaisseur. Ton choix est retenu."),
  ("Les explications sont-elles fiables ?", "Elles sont rédigées par une intelligence artificielle guidée pour être exacte, mais une fiche d'une minute simplifie forcément et peut contenir une erreur. Pour la santé, l'argent ou le droit, vérifie auprès d'un professionnel ou d'une source officielle."),
@@ -134,7 +134,7 @@ HAUT = f'''<header id="accueil" class="hero"><div class="wrap">
     <h1>C’est quoi, et comment ça marche&nbsp;?</h1>
     <p class="lead">Tape une chose qui t'intrigue. Emma te l'explique en une minute, avec un dessin qui se construit sous tes yeux, et elle te le lit à voix haute.</p>
     <div class="actions"><a class="cta" href="{APP}">{ACTION}</a><a class="btn fantome" href="#comment">Comment ça marche</a></div>
-    <p class="rassure">Gratuit · Avec ton compte · Sur téléphone, ajoute Le Pourquoi à ton écran d'accueil; sur ordinateur, il s'ouvre dans le navigateur.</p>
+    <p class="rassure">Gratuit · Avec ton compte · S'ouvre dans ton navigateur, sur téléphone comme sur ordinateur. Tu peux aussi l'ajouter à ton écran d'accueil.</p>
   </div>
   <div class="ecran" role="img" aria-label="Aperçu de l'app : la fiche de l'arc-en-ciel, étape par étape, et Emma, ta guide">
     <div class="app" aria-hidden="true">
@@ -217,7 +217,7 @@ ACCUEIL = f'''<section id="probleme" class="bande"><div class="wrap texte">
 
 <section id="prix" class="bande"><div class="wrap texte" style="text-align:center">
   <h2>Gratuit. Pour vrai.</h2>
-  <p>Le Pourquoi ne coûte rien, et il n'y a rien à télécharger dans un magasin d'apps. Sur téléphone, ajoute-le à ton écran d'accueil; sur ordinateur, il s'ouvre dans le navigateur. Tu entres avec ton compte, le même pour toutes les apps de L’Établi.</p>
+  <p>Le Pourquoi ne coûte rien, et il n'y a rien à télécharger dans un magasin d'apps. Il s'ouvre dans ton navigateur, sur téléphone comme sur ordinateur, et tu peux l'ajouter à ton écran d'accueil si tu veux. Tu entres avec ton compte, le même pour toutes les apps de L’Établi.</p>
   <p class="petit">Pour garder l'app gratuite, il y a une limite raisonnable de nouvelles fiches par jour et par appareil.</p>
   <p><a class="btn marque" href="{APP}">{ACTION}</a></p>
 </div></section>
