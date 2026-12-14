@@ -11,7 +11,7 @@ ok = True
 import subprocess
 FRIGO = json.loads(subprocess.check_output(['node','-e','global.window={};eval(require("fs").readFileSync(process.argv[1],"utf8"));process.stdout.write(JSON.stringify(window.TT_DEMO[1]))',os.path.join(ROOT,'demo.js')]))
 # Compte obligatoire : on simule une personne déjà connectée (sinon l'app part vers compte.letabli.ai).
-FAUX_COMPTE = 'window.HoldingAI={demarrer:async()=>({session:{nom:"Test"},erreur:null,redirection:false}),deconnexion(){}};'
+FAUX_COMPTE = 'window.HoldingAI={demarrer:async()=>({session:{nom:"Test"},erreur:null,redirection:false}),jeton:async()=>"jeton-du-compte",deconnexion(){}};'
 def connecte(pg):
     pg.route('**/holdingai.js', lambda r: r.fulfill(content_type='text/javascript', body=FAUX_COMPTE))
     pg.route('https://compte.letabli.ai/**', lambda r: r.fulfill(content_type='text/javascript', body=''))
@@ -57,7 +57,7 @@ with sync_playwright() as p:
         pg.route('**/config.js', lambda r: r.fulfill(content_type='text/javascript', body='window.TT_CONFIG={nom:"Le Pourquoi",supabaseUrl:"https://faux.supabase.co",supabaseAnonKey:"cle"};'))
         calls = []
         def fiche(route):
-            body = json.loads(route.request.post_data or '{}'); calls.append(body)
+            body = json.loads(route.request.post_data or '{}'); body['_auth'] = route.request.headers.get('authorization'); calls.append(body)
             route.fulfill(status=200, content_type='application/json', headers={'Access-Control-Allow-Origin': '*'},
                 body=json.dumps({'fiche': {**FRIGO, 'q': 'un frigo', 'kind': 'daily', 'level': 'normal'}}))
         pg.route('https://faux.supabase.co/functions/v1/fiche', lambda r: r.fulfill(status=200, headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'}) if r.request.method=='OPTIONS' else fiche(r))
@@ -70,6 +70,7 @@ with sync_playwright() as p:
         check(pg.evaluate('document.body.dataset.vue') == 'decouvrir', 'la fiche s\'affiche dans Découvrir')
         onglet(pg, '#/carnet')
         check(calls[-1].get('question') == 'les marées', 'question envoyée à Emma')
+        check(calls[-1].get('_auth') == 'Bearer jeton-du-compte', 'le jeton du compte part avec la question (vérifié au serveur)')
         check(pg.locator('#hl button').count() == 1, 'fiche ajoutée à l\'historique de l\'appareil')
         check(not errs, 'aucune erreur JavaScript (mode branché) ' + str(errs))
     # ---- Sans session (« résultat d'abord ») : essai avec une fiche toute prête, sans compte forcé ni appel au serveur

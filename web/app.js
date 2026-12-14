@@ -52,7 +52,7 @@ function findDemo(q) {
 async function callFiche(body) {
   const headers = {'Content-Type':'application/json', apikey: C.supabaseAnonKey};
   // Nouvelle fiche : le serveur exige le jeton du compte (vérifié par sa signature).
-  const t = window.HoldingAI ? await HoldingAI.jeton() : null;
+  const t = window.HoldingAI && HoldingAI.jeton ? await HoldingAI.jeton().catch(() => null) : null;
   headers.Authorization = 'Bearer ' + (t || C.supabaseAnonKey);
   const r = await fetch(`${C.supabaseUrl}/functions/v1/fiche`, {method:'POST', headers, body: JSON.stringify(body)});
   let data = {}; try { data = await r.json(); } catch (e) {}

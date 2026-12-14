@@ -34,4 +34,4 @@ La fonction serveur se déploie à part : `supabase functions deploy fiche --no-
 
 ## Coûts
 
-Une nouvelle fiche, c'est un appel à Claude. Les limites (réglables dans les secrets Supabase) : `LIMITE_JOUR` = 25 nouvelles fiches par appareil par 24 h, `LIMITE_GLOBALE` = 1 500 pour toute l'app. Une question déjà posée par quelqu'un est servie depuis le cache, sans frais. Le modèle se règle avec `MODELE` (par défaut `claude-sonnet-5-5`).
+Une nouvelle fiche, c'est un appel à Claude : la fonction `fiche` exige un compte vérifié au serveur (signature du jeton du compte commun, clés publiques de `wwakxuzuhmdmweluafiz`), sinon elle répond 401 `compte`. Les tables n'acceptent aucune écriture directe (RLS sans règle) : seule la fonction écrit. Les limites (réglables dans les secrets Supabase) : `LIMITE_JOUR` = 25 nouvelles fiches par compte par 24 h, `LIMITE_GLOBALE` = 1 500 pour toute l'app. Une question déjà posée par quelqu'un est servie depuis le cache, sans frais. Le modèle se règle avec `MODELE` (par défaut `claude-sonnet-5-5`).
