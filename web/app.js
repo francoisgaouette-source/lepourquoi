@@ -51,7 +51,9 @@ function findDemo(q) {
 
 async function callFiche(body) {
   const headers = {'Content-Type':'application/json', apikey: C.supabaseAnonKey};
-  headers.Authorization = 'Bearer ' + C.supabaseAnonKey;
+  // Nouvelle fiche : le serveur exige le jeton du compte (vérifié par sa signature).
+  const t = window.HoldingAI ? await HoldingAI.jeton() : null;
+  headers.Authorization = 'Bearer ' + (t || C.supabaseAnonKey);
   const r = await fetch(`${C.supabaseUrl}/functions/v1/fiche`, {method:'POST', headers, body: JSON.stringify(body)});
   let data = {}; try { data = await r.json(); } catch (e) {}
   if (!r.ok) { const err = new Error(data.erreur || 'Erreur'); err.code = data.code || ('http_' + r.status); throw err; }
@@ -93,6 +95,7 @@ async function ask(q, level, kind) {
   } catch (e) {
     if (bg && touched) return;
     if (bg) { showDefault(); return; }
+    if (e.code === 'compte' && window.HoldingAI) { $('card').innerHTML = `<p style="margin:0 0 14px">Connecte-toi pour qu'Emma prépare cette fiche.</p><button class="btn" type="button" id="retry">Continuer</button>`; $('retry').onclick = () => HoldingAI.connecter(); return; }
     const msg = e.code === 'limite' ? 'Tu as atteint la limite de fiches pour aujourd\'hui. Reviens demain !'
       : e.code === 'pause' ? 'Emma fait une pause : beaucoup de monde aujourd\'hui. Réessaie un peu plus tard.'
       : navigator.onLine === false ? 'Tu n\'es pas connecté à Internet.'

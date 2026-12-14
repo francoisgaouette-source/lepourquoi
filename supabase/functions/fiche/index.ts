@@ -1,14 +1,31 @@
 // Prépare une fiche du Pourquoi avec Claude.
-// - { mode: "jour" } : la surprise du jour, la même pour tout le monde, sans compte.
-// - { question, niveau } : une fiche à la demande. L'app est gratuite et sans compte.
-// Variables : ANTHROPIC_API_KEY, MODELE (facultatif), LIMITE_JOUR (25 nouvelles fiches par appareil et par 24 h),
+// - { mode: "jour" } : la surprise du jour, la même pour tout le monde.
+// - { question, niveau } : une fiche à la demande. L'app est gratuite, avec un compte.
+// Toute NOUVELLE fiche (un appel à Claude, puis une écriture dans la base) exige un compte vérifié ici, au serveur :
+// le jeton du compte commun (compte.letabli.ai) est vérifié par sa signature. Lire une fiche déjà prête reste ouvert.
+// Variables : ANTHROPIC_API_KEY, MODELE (facultatif), LIMITE_JOUR (25 nouvelles fiches par compte et par 24 h),
 // LIMITE_GLOBALE (1500 nouvelles fiches par 24 h pour toute l'app), SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY (fournies par Supabase).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
+import { createRemoteJWKSet, jwtVerify } from "https://esm.sh/jose@5.9.6";
 
 const MODELE = Deno.env.get("MODELE") || "claude-sonnet-5-5";
 const LIMITE_JOUR = Number(Deno.env.get("LIMITE_JOUR") || 25);
 const LIMITE_GLOBALE = Number(Deno.env.get("LIMITE_GLOBALE") || 1500);
 const FUSEAU = "America/Toronto";
+
+// Compte commun (projet Supabase « HoldingAI Compte ») : on vérifie la signature de son jeton.
+const COMPTE_ISS = "https://wwakxuzuhmdmweluafiz.supabase.co/auth/v1";
+const CLES_COMPTE = createRemoteJWKSet(new URL(COMPTE_ISS + "/.well-known/jwks.json"));
+async function compteVerifie(req: Request): Promise<string | null> {
+  const t = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  if (!t || t.split(".").length !== 3) return null;
+  try {
+    const { payload } = await jwtVerify(t, CLES_COMPTE, { issuer: COMPTE_ISS, algorithms: ["ES256"] });
+    if (payload.role === "anon" || payload.is_anonymous === true) return null;
+    return typeof payload.sub === "string" && payload.sub ? payload.sub : null;
+  } catch (_) { return null; }
+}
+const SANS_COMPTE = () => json({ code: "compte", erreur: "Connecte-toi pour qu'Emma prépare une nouvelle fiche." }, 401);
 
 const POOL = ["un arc-en-ciel","le tonnerre","un four à micro-ondes","le Wi-Fi","un frigo","le GPS","un avion qui vole","les marées","un vaccin","l'inflation","une éolienne","un panneau solaire","la photosynthèse","un écran tactile","le café décaféiné","une batterie","la bourse","le décalage horaire","un aimant","la levure dans le pain","un code QR","l'effet de serre","les saisons","un thermos","le Bluetooth","une montgolfière","le hoquet","les bulles du champagne","un sous-marin","la chaîne de blocs","un taux d'intérêt","les nuages","un écho","le sel sur la route en hiver","l'immunité collective","l'odeur de la pluie","les aurores boréales","un ascenseur","la mémoire","un barrage hydroélectrique","une puce électronique","le réveil des ours","la pâte qui lève","un moteur électrique","la carte de crédit","les vagues","la marée noire","le sirop d'érable","la neige","un laser"];
 
@@ -140,6 +157,7 @@ Deno.serve(async (req) => {
       const jour = jourLocal();
       const { data: deja } = await admin.from("surprises").select("question,contenu").eq("jour", jour).maybeSingle();
       if (deja) return json({ fiche: { ...deja.contenu, q: deja.question, kind: "daily", level: "simple" } });
+      if (!(await compteVerifie(req))) return SANS_COMPTE();
       const n = [...jour].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7);
       const question = POOL[Math.abs(n) % POOL.length];
       const contenu = await generer(question, "simple");
@@ -148,7 +166,7 @@ Deno.serve(async (req) => {
       return json({ fiche: { ...final!.contenu, q: final!.question, kind: "daily", level: "simple" } });
     }
 
-    // Fiche à la demande : gratuite et sans compte, avec une limite par appareil et une limite globale.
+    // Fiche à la demande : gratuite, avec un compte vérifié, une limite par compte et une limite globale.
     const question = txt(body.question, 160);
     const niveau = niv(body.niveau);
     if (question.length < 2) return json({ code: "question", erreur: "Tape une notion." }, 400);
@@ -157,13 +175,16 @@ Deno.serve(async (req) => {
     const cache = (await admin.from("cache_fiches").select("contenu").eq("cle", k).maybeSingle()).data?.contenu;
     if (cache) return json({ fiche: { ...cache, q: question, level: niveau } });
 
-    // Les limites ne comptent que les nouvelles fiches (celles qui coûtent un appel à Claude).
-    const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "inconnu";
-    const empreinte = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip + (Deno.env.get("SEL") || "le-pourquoi")))))
+    // Une nouvelle fiche coûte un appel à Claude : il faut un compte vérifié.
+    const compte = await compteVerifie(req);
+    if (!compte) return SANS_COMPTE();
+
+    // Les limites ne comptent que les nouvelles fiches. L'empreinte vient du compte (jamais stocké en clair).
+    const empreinte = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("compte:" + compte + (Deno.env.get("SEL") || "le-pourquoi")))))
       .map((x) => x.toString(16).padStart(2, "0")).join("").slice(0, 32);
     const depuis = new Date(Date.now() - 864e5).toISOString();
-    const { count: parAppareil } = await admin.from("demandes").select("id", { count: "exact", head: true }).eq("empreinte", empreinte).gte("cree_le", depuis);
-    if ((parAppareil || 0) >= LIMITE_JOUR) return json({ code: "limite", erreur: "Limite quotidienne atteinte." }, 429);
+    const { count: parCompte } = await admin.from("demandes").select("id", { count: "exact", head: true }).eq("empreinte", empreinte).gte("cree_le", depuis);
+    if ((parCompte || 0) >= LIMITE_JOUR) return json({ code: "limite", erreur: "Limite quotidienne atteinte." }, 429);
     const { count: total } = await admin.from("demandes").select("id", { count: "exact", head: true }).gte("cree_le", depuis);
     if ((total || 0) >= LIMITE_GLOBALE) return json({ code: "pause", erreur: "Trop de demandes aujourd'hui." }, 503);
 
