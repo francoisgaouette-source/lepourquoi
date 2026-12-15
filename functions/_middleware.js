@@ -17,7 +17,7 @@ const ADRESSES_APP = ["app.lepourquoi.ai", "le-pourquoi.pages.dev"];
 const PAGE_FERMEE = `<!doctype html>
 <html lang="fr-CA"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Le Pourquoi arrive bientôt</title>
+<title>Le Pourquoi est en pause</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/site/favicon.png">
 <style>
@@ -33,8 +33,8 @@ const PAGE_FERMEE = `<!doctype html>
 </style></head>
 <body><main>
   <img src="/emma.webp" alt="">
-  <h1>Le Pourquoi arrive bientôt.</h1>
-  <p>On la peaufine avec nos testeurs.</p>
+  <h1>Le Pourquoi est en pause.</h1>
+  <p>Cet outil de L’Établi est en pause pour l’instant. Vos données sont conservées.</p>
   <a href="https://letabli.ai">Découvrir L'Établi</a>
 </main></body></html>`;
 
