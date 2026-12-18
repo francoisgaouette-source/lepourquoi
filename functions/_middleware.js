@@ -6,7 +6,7 @@ const PAGES = {
   "/": "/site/", "/comment-ca-marche": "/site/comment-ca-marche", "/emma": "/site/emma",
   "/questions": "/site/questions", "/confidentialite": "/site/confidentialite", "/conditions": "/site/conditions",
 };
-const FICHIERS = ["/site.css", "/ecran-accueil.js", "/favicon.png", "/symbole.svg", "/robots.txt", "/sitemap.xml"];
+const FICHIERS = ["/site.css", "/favicon.png", "/symbole.svg", "/robots.txt", "/sitemap.xml"];
 const SECURITE = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", "X-Frame-Options": "DENY" };
 
 // L'app est fermée jusqu'à la fin du bêta (décision de Francois, 12 décembre 2026).
